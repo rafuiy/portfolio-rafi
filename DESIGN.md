@@ -67,6 +67,7 @@ Per-project color (from `content.json`) is allowed only as a thin rule in the po
 - Tech is plain mono text separated by ` / `. No pill badges.
 - Links are underlined text with a verb ("Lihat demo") and an SVG external icon. No gradient buttons.
 - Every control outside running text is at least 44px tall.
+- Mouse-wheel scrolling inside the popup and the project list eases to its target (`src/ui/useSmoothWheel.js`). It only smooths the distance the user asked for, never hijacks or redirects scroll. Touch, keyboard and scrollbar stay native; off under reduced motion.
 - Desktop: right side of the screen. Mobile: top of the screen, so it never covers the joystick.
 - Opens when the car is near a billboard. Closes on leaving, ×, or Esc.
 
