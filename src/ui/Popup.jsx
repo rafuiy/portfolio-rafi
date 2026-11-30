@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import Icon from './Icon.jsx'
+import useSmoothWheel from './useSmoothWheel.js'
 import { CONTACT_FIELDS, PHOTO_SIZE, contactHref, contactLabel } from '../world/layout.js'
 
 // Clamped to a few lines on small screens (CSS); the toggle only appears when the text is actually cut off.
@@ -28,8 +29,10 @@ function Description({ text }) {
 }
 
 function Frame({ title, label, color, leaving, onClose, children }) {
+  const ref = useRef()
+  useSmoothWheel(ref)
   return (
-    <aside className={`popup${leaving ? ' is-leaving' : ''}`} style={{ '--project': color }} aria-live="polite" aria-label={title}>
+    <aside ref={ref} className={`popup${leaving ? ' is-leaving' : ''}`} style={{ '--project': color }} aria-live="polite" aria-label={title}>
       <header className="popup-head">
         <span className="popup-label">{label}</span>
         <button className="icon-btn" onClick={onClose} aria-label="Tutup detail"><Icon name="close" /></button>

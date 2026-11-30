@@ -56,7 +56,7 @@ html { caret-color: var(--sodium); scrollbar-color: var(--line) transparent; }
 /* Popup: printed spec sheet */
 .popup {
   position: fixed; top: 72px; right: var(--edge); width: min(380px, calc(100vw - 32px));
-  max-height: calc(100dvh - 96px); overflow-y: auto;
+  max-height: calc(100dvh - 96px); overflow-y: auto; overscroll-behavior: contain;
   background: var(--ink); border: 1px solid var(--line); border-radius: 2px;
   padding: 14px 18px 18px;
   animation: slide-in 180ms ease-out;
@@ -100,7 +100,7 @@ html { caret-color: var(--sodium); scrollbar-color: var(--line) transparent; }
 
 /* Project list: numbered rows, not cards */
 .list {
-  position: fixed; inset: 0; background: rgba(10, 13, 20, 0.97); overflow-y: auto;
+  position: fixed; inset: 0; background: rgba(10, 13, 20, 0.97); overflow-y: auto; overscroll-behavior: contain;
   padding: var(--edge); animation: fade 160ms ease-out;
 }
 .list-head { display: flex; justify-content: space-between; align-items: center; max-width: 880px; margin: 0 auto 20px; }

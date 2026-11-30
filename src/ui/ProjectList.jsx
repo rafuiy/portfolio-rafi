@@ -1,10 +1,14 @@
+import { useRef } from 'react'
 import Icon from './Icon.jsx'
+import useSmoothWheel from './useSmoothWheel.js'
 
 const pad = (n) => String(n).padStart(2, '0')
 
 export default function ProjectList({ projects, contact, onPick, onClose }) {
+  const ref = useRef()
+  useSmoothWheel(ref)
   return (
-    <div className="list" role="dialog" aria-modal="true" aria-label="Semua project">
+    <div ref={ref} className="list" role="dialog" aria-modal="true" aria-label="Semua project">
       <header className="list-head">
         <h2>Semua project</h2>
         <button className="icon-btn" onClick={onClose} aria-label="Tutup daftar project" autoFocus><Icon name="close" /></button>
