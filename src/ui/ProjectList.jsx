@@ -16,7 +16,6 @@ export default function ProjectList({ projects, contact, onPick, onClose }) {
               <span className="num list-index">{pad(i + 1)}</span>
               <span className="list-title">{p.title}</span>
               <span className="list-tech">{p.tech.join(' / ')}</span>
-              <span className="num list-year">{p.year}</span>
             </button>
           </li>
         ))}
@@ -25,7 +24,6 @@ export default function ProjectList({ projects, contact, onPick, onClose }) {
             <span className="num list-index">{pad(projects.length + 1)}</span>
             <span className="list-title">Kontak</span>
             <span className="list-tech">Email / LinkedIn / GitHub / Instagram</span>
-            <span />
           </button>
         </li>
       </ol>

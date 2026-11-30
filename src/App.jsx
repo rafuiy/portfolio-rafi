@@ -17,6 +17,7 @@ import ProjectList from './ui/ProjectList.jsx'
 
 const { projects } = content
 const SKY = '#0a0e1a'
+const POPUP_EXIT_MS = 180 // matches .popup.is-leaving in styles.css
 
 export default function App() {
   const [nearId, setNearId] = useState(null)
@@ -27,7 +28,16 @@ export default function App() {
   const [sceneReady, setSceneReady] = useState(false)
 
   const shownId = pinnedId ?? (nearId !== dismissedId ? nearId : null)
-  const shownIndex = entries.findIndex((p) => p.id === shownId)
+  // Keep the last popup mounted for its exit animation after shownId clears.
+  const [renderedId, setRenderedId] = useState(null)
+  const leaving = shownId === null && renderedId !== null
+  useEffect(() => {
+    if (shownId !== null) return setRenderedId(shownId)
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const id = setTimeout(() => setRenderedId(null), reduced ? 0 : POPUP_EXIT_MS)
+    return () => clearTimeout(id)
+  }, [shownId])
+  const shownIndex = entries.findIndex((p) => p.id === (shownId ?? renderedId))
 
   const onNear = useCallback((id) => {
     setNearId(id)
@@ -85,7 +95,7 @@ export default function App() {
       <Joystick />
 
       {shownIndex >= 0 && !listOpen && (
-        <Popup key={shownId} project={entries[shownIndex]} index={shownIndex} total={projects.length} onClose={close} />
+        <Popup key={entries[shownIndex].id} project={entries[shownIndex]} leaving={leaving} onClose={close} />
       )}
       {listOpen && (
         <ProjectList

@@ -1,13 +1,37 @@
+import { useLayoutEffect, useRef, useState } from 'react'
 import Icon from './Icon.jsx'
-import { CONTACT_FIELDS, contactHref, contactLabel } from '../world/layout.js'
+import { CONTACT_FIELDS, PHOTO_SIZE, contactHref, contactLabel } from '../world/layout.js'
 
-const pad = (n) => String(n).padStart(2, '0')
-
-function Frame({ label, title, color, onClose, children }) {
+// Clamped to a few lines on small screens (CSS); the toggle only appears when the text is actually cut off.
+function Description({ text }) {
+  const ref = useRef()
+  const [open, setOpen] = useState(false)
+  const [clamped, setClamped] = useState(false)
+  useLayoutEffect(() => {
+    const el = ref.current
+    const check = () => setClamped(el.scrollHeight > el.clientHeight + 1)
+    check()
+    const ro = new ResizeObserver(check)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [text])
   return (
-    <aside className="popup" style={{ '--project': color }} aria-live="polite" aria-label={title}>
+    <>
+      <p ref={ref} id="popup-desc" className={`popup-desc${open ? ' is-open' : ''}`}>{text}</p>
+      {(clamped || open) && (
+        <button className="text-btn" aria-expanded={open} aria-controls="popup-desc" onClick={() => setOpen((o) => !o)}>
+          {open ? 'Ringkas' : 'Baca selengkapnya'}
+        </button>
+      )}
+    </>
+  )
+}
+
+function Frame({ title, label, color, leaving, onClose, children }) {
+  return (
+    <aside className={`popup${leaving ? ' is-leaving' : ''}`} style={{ '--project': color }} aria-live="polite" aria-label={title}>
       <header className="popup-head">
-        <span className={/\d/.test(label) ? 'num' : undefined}><span className="popup-swatch" />{label}</span>
+        <span className="popup-label">{label}</span>
         <button className="icon-btn" onClick={onClose} aria-label="Tutup detail"><Icon name="close" /></button>
       </header>
       {children}
@@ -15,10 +39,10 @@ function Frame({ label, title, color, onClose, children }) {
   )
 }
 
-function Contact({ project, onClose }) {
+function Contact({ project, leaving, onClose }) {
   const rows = CONTACT_FIELDS.filter(([k]) => project.links[k])
   return (
-    <Frame label="Kontak" title="Kontak" color="var(--sodium)" onClose={onClose}>
+    <Frame title="Kontak" color="var(--sodium)" leaving={leaving} onClose={onClose}>
       <h2 className="popup-title">Mari ngobrol</h2>
       <ul className="contact-list">
         {rows.map(([k, name]) => (
@@ -34,19 +58,20 @@ function Contact({ project, onClose }) {
   )
 }
 
-export default function Popup({ project, index, total, onClose }) {
-  if (project.kind === 'contact') return <Contact project={project} onClose={onClose} />
-  const { title, year, role, description, tech, image, color, links } = project
+export default function Popup({ project, leaving, onClose }) {
+  if (project.kind === 'contact') return <Contact project={project} leaving={leaving} onClose={onClose} />
+  const { title, role, description, tech, image, color, links } = project
   return (
-    <Frame label={`${pad(index + 1)} / ${pad(total)}`} title={title} color={color} onClose={onClose}>
+    <Frame title={title} label={role} color={color} leaving={leaving} onClose={onClose}>
       {image ? (
         <img className="popup-media" src={image} alt="" />
       ) : (
-        <div className="popup-media popup-placeholder" aria-hidden="true">{pad(index + 1)}</div>
+        <div className="popup-media popup-placeholder" aria-hidden="true">
+          <span className="num">{PHOTO_SIZE[0]} × {PHOTO_SIZE[1]}</span>
+        </div>
       )}
       <h2 className="popup-title">{title}</h2>
-      <p className="popup-meta"><span className="num">{year}</span> · {role}</p>
-      <p className="popup-desc">{description}</p>
+      <Description text={description} />
       <p className="popup-tech">{tech.join(' / ')}</p>
       {(links.demo || links.repo) && (
         <p className="popup-links">
