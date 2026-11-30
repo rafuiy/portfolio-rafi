@@ -1,0 +1,194 @@
+{
+  "owner": {
+    "name": "Rafi",
+    "role": "Software Developer",
+    "links": {
+      "email": "nama@email.com",
+      "linkedin": "https://www.linkedin.com/in/username",
+      "github": "https://github.com/username",
+      "instagram": "https://www.instagram.com/username"
+    }
+  },
+  "projects": [
+    {
+      "id": "project-01",
+      "title": "Nama Project 01",
+      "year": "2025",
+      "role": "Peran kamu di project ini",
+      "description": "Deskripsi singkat project 01. Jelaskan masalah yang diselesaikan, apa yang kamu bangun, dan hasilnya dalam dua sampai tiga kalimat.",
+      "tech": [
+        "React",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "image": "",
+      "color": "#d9482b",
+      "links": {
+        "demo": "",
+        "repo": ""
+      }
+    },
+    {
+      "id": "project-02",
+      "title": "Nama Project 02",
+      "year": "2025",
+      "role": "Peran kamu di project ini",
+      "description": "Deskripsi singkat project 02. Jelaskan masalah yang diselesaikan, apa yang kamu bangun, dan hasilnya dalam dua sampai tiga kalimat.",
+      "tech": [
+        "React",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "image": "",
+      "color": "#e8b04a",
+      "links": {
+        "demo": "",
+        "repo": ""
+      }
+    },
+    {
+      "id": "project-03",
+      "title": "Nama Project 03",
+      "year": "2025",
+      "role": "Peran kamu di project ini",
+      "description": "Deskripsi singkat project 03. Jelaskan masalah yang diselesaikan, apa yang kamu bangun, dan hasilnya dalam dua sampai tiga kalimat.",
+      "tech": [
+        "React",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "image": "",
+      "color": "#3f7d6e",
+      "links": {
+        "demo": "",
+        "repo": ""
+      }
+    },
+    {
+      "id": "project-04",
+      "title": "Nama Project 04",
+      "year": "2025",
+      "role": "Peran kamu di project ini",
+      "description": "Deskripsi singkat project 04. Jelaskan masalah yang diselesaikan, apa yang kamu bangun, dan hasilnya dalam dua sampai tiga kalimat.",
+      "tech": [
+        "React",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "image": "",
+      "color": "#2f5d8a",
+      "links": {
+        "demo": "",
+        "repo": ""
+      }
+    },
+    {
+      "id": "project-05",
+      "title": "Nama Project 05",
+      "year": "2025",
+      "role": "Peran kamu di project ini",
+      "description": "Deskripsi singkat project 05. Jelaskan masalah yang diselesaikan, apa yang kamu bangun, dan hasilnya dalam dua sampai tiga kalimat.",
+      "tech": [
+        "React",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "image": "",
+      "color": "#c9c2b0",
+      "links": {
+        "demo": "",
+        "repo": ""
+      }
+    },
+    {
+      "id": "project-06",
+      "title": "Nama Project 06",
+      "year": "2025",
+      "role": "Peran kamu di project ini",
+      "description": "Deskripsi singkat project 06. Jelaskan masalah yang diselesaikan, apa yang kamu bangun, dan hasilnya dalam dua sampai tiga kalimat.",
+      "tech": [
+        "React",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "image": "",
+      "color": "#8a3b2e",
+      "links": {
+        "demo": "",
+        "repo": ""
+      }
+    },
+    {
+      "id": "project-07",
+      "title": "Nama Project 07",
+      "year": "2025",
+      "role": "Peran kamu di project ini",
+      "description": "Deskripsi singkat project 07. Jelaskan masalah yang diselesaikan, apa yang kamu bangun, dan hasilnya dalam dua sampai tiga kalimat.",
+      "tech": [
+        "React",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "image": "",
+      "color": "#5c7a3a",
+      "links": {
+        "demo": "",
+        "repo": ""
+      }
+    },
+    {
+      "id": "project-08",
+      "title": "Nama Project 08",
+      "year": "2025",
+      "role": "Peran kamu di project ini",
+      "description": "Deskripsi singkat project 08. Jelaskan masalah yang diselesaikan, apa yang kamu bangun, dan hasilnya dalam dua sampai tiga kalimat.",
+      "tech": [
+        "React",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "image": "",
+      "color": "#b5654a",
+      "links": {
+        "demo": "",
+        "repo": ""
+      }
+    },
+    {
+      "id": "project-09",
+      "title": "Nama Project 09",
+      "year": "2025",
+      "role": "Peran kamu di project ini",
+      "description": "Deskripsi singkat project 09. Jelaskan masalah yang diselesaikan, apa yang kamu bangun, dan hasilnya dalam dua sampai tiga kalimat.",
+      "tech": [
+        "React",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "image": "",
+      "color": "#2e6f7a",
+      "links": {
+        "demo": "",
+        "repo": ""
+      }
+    },
+    {
+      "id": "project-10",
+      "title": "Nama Project 10",
+      "year": "2025",
+      "role": "Peran kamu di project ini",
+      "description": "Deskripsi singkat project 10. Jelaskan masalah yang diselesaikan, apa yang kamu bangun, dan hasilnya dalam dua sampai tiga kalimat.",
+      "tech": [
+        "React",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "image": "",
+      "color": "#d1a35a",
+      "links": {
+        "demo": "",
+        "repo": ""
+      }
+    }
+  ]
+}
