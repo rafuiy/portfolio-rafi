@@ -32,11 +32,13 @@ const clearOfBuildings = (p, pad) => !getCity().some((b) => Math.hypot(b.x - p.x
 
 function buildTrees(rng) {
   const trees = []
-  // Two staggered rows on both sides of the road: visual boundary that matches the car's movement limit.
-  for (let i = 0; i < SAMPLES; i += 5) {
+  // One loose row on both sides of the road: marks the edge the car is held to, with gaps so the
+  // low houses, shops and gas stations behind it stay visible from the low camera.
+  for (let i = 0; i < SAMPLES; i += 9) {
     for (const side of [-1, 1]) {
-      for (const [row, shift] of [[5.5, 0], [8.8, 2]]) {
-        const p = roadside(wrap(i + shift), side * (ROAD_HALF + row + (rng() - 0.5) * 1.2))
+      if (rng() < 0.3) continue
+      {
+        const p = roadside(wrap(i + Math.floor(rng() * 4)), side * (ROAD_HALF + 5.5 + (rng() - 0.5) * 1.2))
         if (!clearOfRoad(p, 4) || nearBillboard(p.x, p.z, 8) || nearStation(p, 17)) continue
         trees.push({ ...p, s: 0.8 + rng() * 0.6, ry: rng() * 6 })
       }

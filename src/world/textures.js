@@ -173,18 +173,3 @@ export function contactTexture(owner, fields, label) {
   return tex
 }
 
-// Gas station price pylon: generic, no brand.
-export const stationSignTexture = () =>
-  canvasTexture(256, 176, (g) => {
-    g.fillStyle = '#10131a'
-    g.fillRect(0, 0, 256, 176)
-    g.fillStyle = '#ffb54a'
-    g.fillRect(0, 0, 256, 14)
-    g.fillStyle = '#ece6d8'
-    g.font = '800 78px Archivo, sans-serif'
-    g.textAlign = 'center'
-    g.fillText('BBM', 128, 100)
-    g.font = '600 30px Archivo, sans-serif'
-    g.fillStyle = '#a9adb6'
-    g.fillText('24 JAM', 128, 150)
-  })

@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { points, nearestIndex, insideLoop, normalAt, outwardSign, SAMPLES, ROAD_HALF } from './track.js'
 import { nearBillboard } from './layout.js'
-import { mulberry32, windowTexture, glowTexture, stationSignTexture } from './textures.js'
+import { mulberry32, windowTexture, glowTexture } from './textures.js'
 import { world } from './state.js'
 
 const BOX = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0)
@@ -17,17 +17,21 @@ const GROUND_GLOW = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2)
 const FADED = 0.2
 const BODY = '#0d1019'
 const TOP = '#080a10'
+// Low buildings sit in front of the dark towers, so they get a slightly lifted tone to keep their outline.
+const LOW = new Set(['house', 'house2', 'shop'])
+const BODY_LOW = '#1a2030'
+const TOP_LOW = '#2b3245'
 
 // type: [w range, d range, h range, window texture params, units per texture repeat (x, y) or null for 1x1]
 const TYPES = {
-  tower: { w: [10, 16], d: [10, 16], h: [26, 62], win: [8, 16, 0.26], unit: [6, 12] },
-  apartment: { w: [11, 17], d: [9, 13], h: [13, 24], win: [6, 8, 0.34], unit: [8, 10] },
-  house: { w: [7, 9], d: [7, 9], h: [4, 5.5], win: [3, 2, 0.45], unit: null },
-  house2: { w: [7, 10], d: [7, 9], h: [6.5, 8], win: [3, 3, 0.45], unit: null },
-  shop: { w: [9, 12], d: [7, 9], h: [5, 7], win: [4, 2, 0.6], unit: null },
-  warehouse: { w: [18, 24], d: [12, 16], h: [7, 9], win: [10, 3, 0.12], unit: null },
+  tower: { w: [10, 16], d: [10, 16], h: [26, 62], win: [8, 16, 0.12], unit: [6, 12] },
+  apartment: { w: [11, 17], d: [9, 13], h: [13, 24], win: [6, 8, 0.15], unit: [8, 10] },
+  house: { w: [7, 9], d: [7, 9], h: [4, 5.5], win: [3, 2, 0.3], unit: null },
+  house2: { w: [7, 10], d: [7, 9], h: [6.5, 8], win: [3, 3, 0.25], unit: null },
+  shop: { w: [9, 12], d: [7, 9], h: [5, 7], win: [4, 2, 0.45], unit: null },
+  warehouse: { w: [18, 24], d: [12, 16], h: [7, 9], win: [10, 3, 0.06], unit: null },
 }
-const AWNINGS = ['#3a2620', '#22312c', '#2b2a35', '#3b3221']
+const AWNINGS = ['#6a3a2c', '#2f5248', '#45405a', '#6b5530']
 
 function pickType(rng, inside, d) {
   const r = rng()
@@ -65,9 +69,9 @@ function buildCity() {
       if (t.unit) map.repeat.set(Math.max(1, Math.round(w / t.unit[0])), Math.max(1, Math.round(h / t.unit[1])))
       map.needsUpdate = true
       const side = new THREE.MeshStandardMaterial({
-        color: BODY, roughness: 0.95, emissive: '#ffffff', emissiveMap: map, emissiveIntensity: 0.85, transparent: true,
+        color: LOW.has(type) ? BODY_LOW : BODY, roughness: 0.95, emissive: '#ffffff', emissiveMap: map, emissiveIntensity: 0.85, transparent: true,
       })
-      const top = new THREE.MeshStandardMaterial({ color: TOP, roughness: 1, transparent: true })
+      const top = new THREE.MeshStandardMaterial({ color: LOW.has(type) ? TOP_LOW : TOP, roughness: 1, transparent: true })
       const mats = [side, top]
       const b = {
         type, x, z, w, d: dd, h, radius, mats, opacity: 1,
@@ -81,13 +85,13 @@ function buildCity() {
         b.gable = rng() < 0.7
         if (rng() < 0.4) b.chimney = [(rng() - 0.5) * b.w * 0.5, (rng() - 0.5) * b.d * 0.4]
         if (rng() < 0.5) {
-          b.porch = new THREE.MeshStandardMaterial({ color: '#000', emissive: '#ffcf8a', emissiveIntensity: 1.1, transparent: true })
+          b.porch = new THREE.MeshStandardMaterial({ color: '#000', emissive: '#ffcf8a', emissiveIntensity: 1.6, transparent: true })
           mats.push(b.porch)
         }
       }
       if (type === 'shop') {
         b.awning = new THREE.MeshStandardMaterial({ color: AWNINGS[Math.floor(rng() * AWNINGS.length)], roughness: 1, transparent: true })
-        b.sign = new THREE.MeshStandardMaterial({ color: '#000', emissive: '#ffcf8a', emissiveIntensity: 0.55, transparent: true })
+        b.sign = new THREE.MeshStandardMaterial({ color: '#000', emissive: '#ffcf8a', emissiveIntensity: 1.1, transparent: true })
         mats.push(b.awning, b.sign)
       }
       items.push(b)
@@ -108,7 +112,6 @@ function gasStation(f) {
   const z = points[i].z + n.z * s * STATION.setback
   const m = (o) => new THREE.MeshStandardMaterial({ roughness: 0.9, transparent: true, ...o })
   const lit = (color, emissiveIntensity) => m({ color: '#000', emissive: color, emissiveIntensity })
-  const signMap = stationSignTexture()
   const store = windowTexture(6, 2, 0.8, 99)
   const g = {
     canopy: m({ color: '#11141c' }),
@@ -119,7 +122,6 @@ function gasStation(f) {
     screen: lit('#ffcf8a', 0.8),
     storeSide: m({ color: '#0d1019', emissive: '#ffffff', emissiveMap: store, emissiveIntensity: 0.9 }),
     storeTop: m({ color: '#080a10' }),
-    sign: m({ color: '#000', emissive: '#ffffff', emissiveMap: signMap, emissiveIntensity: 1 }),
     glow: new THREE.MeshBasicMaterial({
       map: glowTexture(), color: '#fff1d6', transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false,
     }),
@@ -131,7 +133,7 @@ function gasStation(f) {
   }
 }
 
-// Local +z faces the road: canopy and pumps in front, shop behind, price pylon at the roadside corner.
+// Local +z faces the road: canopy and pumps in front, shop behind.
 function GasStation({ b }) {
   const { g } = b
   return (
@@ -149,8 +151,6 @@ function GasStation({ b }) {
         </group>
       ))}
       <mesh geometry={BOX} position={[0, 0, -6]} scale={[11, 4.5, 6]} material={[g.storeSide, g.storeSide, g.storeTop, g.storeTop, g.storeSide, g.storeSide]} />
-      <mesh geometry={BOX} position={[9, 0, 7.5]} scale={[0.35, 7, 0.35]} material={g.pillar} />
-      <mesh geometry={BOX} position={[9, 7, 7.5]} scale={[3.2, 2.2, 0.3]} material={g.sign} />
       <mesh geometry={GROUND_GLOW} position={[0, 0.05, 3]} scale={[22, 1, 18]} material={g.glow} />
     </group>
   )
