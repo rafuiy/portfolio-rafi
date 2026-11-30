@@ -17,10 +17,10 @@ Brightest to darkest. Never break this order.
 
 1. Billboard panels (only things with strong bloom)
 2. Car headlights and street lamp heads (small, slight bloom)
-3. Lit windows (warm, dim, roughly 20-35% of windows lit, no bloom)
+3. Lit windows (warm, dim, sparse: roughly 10-15% on towers and apartments, no bloom)
 4. Road markings
 5. Road, trees, street furniture (readable under moonlight and lamp pools)
-6. Buildings (near-black silhouettes, shape only)
+6. Buildings (near-black silhouettes, shape only). Low buildings (houses, shops) get a slightly lifted tone so their outline reads against the towers behind them.
 
 Rules:
 - Bloom threshold stays high, so only billboards glow. Adding bloom to anything else needs a reason.
@@ -30,7 +30,7 @@ Rules:
 - Billboards face the oncoming car and tilt slightly forward toward the low camera.
 - Billboards are double-sided and get brighter as the car approaches (distance ramp in `Billboards.jsx`). The car never slows down for them.
 - The last billboard, between the final project and project 01, is the contact board in `--sodium`. Light backgrounds burn out under bloom, so posters use saturated or mid-tone colors, not off-white.
-- The car is red (`#b3211b`): the one saturated object at street level, so the eye finds it instantly.
+- The car is a stylised red two-door fastback coupe (`#c4261e`, generic, no real model or badge), lofted in `src/world/carBody.js`: long hood with a bulge, raked windshield, short roof, fastback to a ducktail lip, wide rear hips, side vent, black wheels with red calipers. Low resolution and flat-shaded faces so it matches the low-poly trees and buildings. Glass, trim and arch shadows are per-face colors. The loader's side view is generated from the same profile.
 - Buildings between the camera and the car or the focused billboard fade to low opacity.
 
 ## 3. Color tokens
@@ -50,9 +50,11 @@ Per-project color (from `content.json`) is allowed only as a thin rule in the po
 
 ## 4. Typography
 
-- Display: **Archivo**, condensed width (`font-stretch: 75%`), weight 700-800. Used for names and titles.
-- Numbers only (index, year, counts): **IBM Plex Mono**, tabular figures. Mono is for numerals, not a "technical" costume: roles, tech names and buttons use Archivo.
-- Body: Archivo at normal width, 400.
+- One family: **Plus Jakarta Sans** (Google Fonts), weights 400-800.
+- Display (titles, names): 800, letter-spacing -0.02em.
+- Body: 400. Labels and buttons: 600.
+- Numbers (index, year, counts): same family, 600, `font-variant-numeric: tabular-nums`. No monospace anywhere.
+- Canvas textures (billboards, signs) use the same family; they redraw once the font has loaded.
 - Sizes follow a 1.25 ratio from 15px: 12, 15, 19, 23, 29, 36. Do not use the Tailwind default scale.
 - Line length for body copy: max 60ch.
 
@@ -60,7 +62,8 @@ Per-project color (from `content.json`) is allowed only as a thin rule in the po
 
 **Popup (project detail)**
 - Solid `--ink` panel, 1px `--line` border on all sides, 2px radius. The project color appears as a small square swatch beside the index, never as a one-sided bar.
-- Layout like a printed spec sheet: index `03 / 10`, image, title, `year · role`, description, tech, links.
+- Layout: role (top left, level with the × button), image at 2:1, title, description, tech, links. No index number, no year.
+- Photo slot: 1600 × 800 px (`PHOTO_SIZE` in `src/world/layout.js`). Without an image the slot shows that size in a dashed frame in the project color, in the popup and on the billboard alike.
 - Tech is plain mono text separated by ` / `. No pill badges.
 - Links are underlined text with a verb ("Lihat demo") and an SVG external icon. No gradient buttons.
 - Every control outside running text is at least 44px tall.
@@ -71,7 +74,14 @@ Per-project color (from `content.json`) is allowed only as a thin rule in the po
 - A numbered table of rows, not a grid of cards.
 
 **Loader**
-- `--ink` screen, the owner's name, one 2px `--sodium` line that fills on real steps only (fonts, city built, first frames rendered), then fades out. No fake percentage.
+- `--ink` screen with a side-view SVG of the scene's red car driving along a 2px line. The line fills in `--sodium` and the car advances on real steps only (fonts, city built, first frames rendered), then the screen fades out. No fake percentage. Wheels spin and the road dashes scroll; both stop under reduced motion.
+
+**Corner chrome**
+- No name or role in the corners. The only top-corner control is "Semua project".
+
+**City mix**
+- Towers in the back rows only. Near the road: houses (pyramid or gable roof, some chimneys and porch lights), shops with awnings and lit signs, warehouses, and two generic gas stations (lit canopy, pumps, small store; no sign, no brand).
+- Roadside trees are one loose row with gaps, so low buildings stay visible from the low camera.
 
 **Joystick**
 - Visible on every device. Plain ring plus a knob. One short hint that disappears after the first input.
@@ -88,7 +98,7 @@ Color
 - More than one accent color in UI chrome.
 
 Type
-- Inter, Roboto, Arial, system-ui as the visible font. Space Grotesk and JetBrains Mono as the "safe quirky" choice.
+- Inter, Roboto, Arial, system-ui as the visible font. Space Grotesk and JetBrains Mono as the "safe quirky" choice. (Plus Jakarta Sans is the owner's explicit pick.)
 - Default Tailwind size scale.
 - All-caps headings everywhere.
 
