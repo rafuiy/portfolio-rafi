@@ -99,7 +99,7 @@ export default function App() {
           onPick={(id) => { setPinnedId(id); setListOpen(false) }}
         />
       )}
-      <Loader name={owner.name} sceneMounted={sceneMounted} sceneReady={sceneReady} onDone={onLoaded} />
+      <Loader sceneMounted={sceneMounted} sceneReady={sceneReady} onDone={onLoaded} />
     </>
   )
 }
