@@ -69,7 +69,7 @@ export function signTexture(kind) {
       g.beginPath(); g.arc(128, 128, 120, 0, Math.PI * 2); g.fill()
       g.strokeStyle = '#a3322a'; g.lineWidth = 26
       g.beginPath(); g.arc(128, 128, 104, 0, Math.PI * 2); g.stroke()
-      g.fillStyle = '#16181e'; g.font = '800 110px Archivo, sans-serif'
+      g.fillStyle = '#16181e'; g.font = "800 110px 'Plus Jakarta Sans', sans-serif"
       g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('30', 128, 136)
     } else if (kind === 'chevron') {
       g.fillStyle = '#d9a440'; g.fillRect(0, 40, 256, 176)
@@ -80,7 +80,7 @@ export function signTexture(kind) {
       }
     } else {
       g.fillStyle = '#2f5d8a'; g.fillRect(16, 16, 224, 224)
-      g.fillStyle = '#e9e4d8'; g.font = '800 170px Archivo, sans-serif'
+      g.fillStyle = '#e9e4d8'; g.font = "800 170px 'Plus Jakarta Sans', sans-serif"
       g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('P', 128, 138)
     }
   })
@@ -151,25 +151,25 @@ export function contactTexture(owner, fields, label) {
     g.fillStyle = '#ffb54a'
     g.fillRect(0, 0, 1024, 512)
     g.fillStyle = '#0a0d14'
-    g.font = '800 120px Archivo, sans-serif'
+    g.font = "800 120px 'Plus Jakarta Sans', sans-serif"
     g.fillText('Kontak', 48, 140)
-    g.font = '600 34px Archivo, sans-serif'
+    g.font = "600 34px 'Plus Jakarta Sans', sans-serif"
     g.fillStyle = '#3a2a12'
     g.fillText(owner.name, 52, 196)
     const rows = fields.filter(([k]) => owner.links[k])
     rows.forEach(([k, name], r) => {
       const y = 286 + r * 62
       g.fillStyle = '#3a2a12'
-      g.font = "600 26px Archivo, sans-serif"
+      g.font = "600 26px 'Plus Jakarta Sans', sans-serif"
       g.fillText(name.toUpperCase(), 52, y)
       g.fillStyle = '#0a0d14'
-      g.font = '700 38px Archivo, sans-serif'
+      g.font = "700 38px 'Plus Jakarta Sans', sans-serif"
       g.fillText(label(owner.links[k]), 270, y)
     })
     tex.needsUpdate = true
   }
   draw()
-  document.fonts?.load('800 120px Archivo').then(draw, () => {})
+  document.fonts?.load('800 120px "Plus Jakarta Sans"').then(draw, () => {})
   return tex
 }
 
