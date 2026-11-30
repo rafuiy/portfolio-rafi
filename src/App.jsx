@@ -15,7 +15,7 @@ import Joystick from './ui/Joystick.jsx'
 import Popup from './ui/Popup.jsx'
 import ProjectList from './ui/ProjectList.jsx'
 
-const { owner, projects } = content
+const { projects } = content
 const SKY = '#0a0e1a'
 
 export default function App() {
@@ -78,10 +78,6 @@ export default function App() {
         </Canvas>
       )}
 
-      <header className="brand">
-        <h1>{owner.name}</h1>
-        <p>{owner.role}</p>
-      </header>
       <button className="all-btn" onClick={() => setListOpen(true)}>
         Semua project <span className="num">{projects.length}</span>
       </button>
