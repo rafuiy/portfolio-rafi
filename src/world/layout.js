@@ -1,6 +1,9 @@
 import content from '../data/content.json'
 import { billboardSlots } from './track.js'
 
+// Project photo size: popup and billboard both show it at 2:1, so an image this size needs no cropping setup.
+export const PHOTO_SIZE = [1600, 800]
+
 export const CONTACT_FIELDS = [['email', 'Email'], ['linkedin', 'LinkedIn'], ['github', 'GitHub'], ['instagram', 'Instagram']]
 export const contactHref = (key, value) => (key === 'email' ? `mailto:${value}` : value)
 export const contactLabel = (value) => value.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')

@@ -91,8 +91,8 @@ const luminance = (hex) => {
   return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255
 }
 
-// Billboard face: placeholder poster from project data, replaced by the photo once `image` loads.
-export function billboardTexture(project, index) {
+// Billboard face: a photo-slot placeholder showing the expected size, replaced by the photo once `image` loads.
+export function billboardTexture(project, [photoW, photoH]) {
   const c = document.createElement('canvas')
   c.width = 1024
   c.height = 512
@@ -108,20 +108,25 @@ export function billboardTexture(project, index) {
     const fg = luminance(bg) > 0.5 ? '#0a0d14' : '#ece6d8'
     g.fillStyle = bg
     g.fillRect(0, 0, 1024, 512)
+    g.strokeStyle = fg
+    g.globalAlpha = 0.55
+    g.lineWidth = 4
+    g.setLineDash([22, 14])
+    g.strokeRect(28, 28, 1024 - 56, 512 - 56)
+    g.setLineDash([])
+    g.globalAlpha = 1
     g.fillStyle = fg
+    g.textAlign = 'center'
+    g.textBaseline = 'middle'
+    g.font = "700 120px 'Plus Jakarta Sans', sans-serif"
+    g.fillText(`${photoW} × ${photoH}`, 512, 256)
+    g.textAlign = 'left'
     g.textBaseline = 'alphabetic'
-    g.font = '800 290px Archivo, sans-serif'
-    g.fillText(String(index + 1).padStart(2, '0'), 44, 290)
-    g.font = "500 24px 'IBM Plex Mono', monospace"
-    g.fillText(`${project.year}  /  ${project.tech.slice(0, 3).join('  /  ')}`.toUpperCase(), 52, 372)
-    let size = 72
-    do { g.font = `700 ${size}px Archivo, sans-serif`; size -= 4 } while (g.measureText(project.title).width > 930 && size > 30)
-    g.fillText(project.title, 48, 460)
     tex.needsUpdate = true
   }
 
   drawPoster()
-  document.fonts?.load('800 290px Archivo').then(drawPoster, () => {})
+  document.fonts?.load('700 120px "Plus Jakarta Sans"').then(drawPoster, () => {})
 
   if (project.image) {
     const img = new Image()

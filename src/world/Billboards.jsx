@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import content from '../data/content.json'
-import { slots, CONTACT_FIELDS, contactLabel } from './layout.js'
+import { slots, CONTACT_FIELDS, PHOTO_SIZE, contactLabel } from './layout.js'
 import { billboardTexture, contactTexture, glowTexture } from './textures.js'
 import { world } from './state.js'
 
@@ -21,7 +21,7 @@ const LAMP = new THREE.BoxGeometry(1.6, 0.18, 0.3)
 function Billboard({ slot }) {
   const { panel, lamp, glow } = useMemo(() => {
     const p = slot.project
-    const map = p.kind === 'contact' ? contactTexture(content.owner, CONTACT_FIELDS, contactLabel) : billboardTexture(p, slot.index)
+    const map = p.kind === 'contact' ? contactTexture(content.owner, CONTACT_FIELDS, contactLabel) : billboardTexture(p, PHOTO_SIZE)
     return {
       panel: new THREE.MeshBasicMaterial({ map, toneMapped: false }),
       lamp: new THREE.MeshStandardMaterial({ color: '#000', emissive: '#fff1d6', emissiveIntensity: 2 }),
