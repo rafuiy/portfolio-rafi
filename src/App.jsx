@@ -17,7 +17,7 @@ import ProjectList from './ui/ProjectList.jsx'
 
 const { projects } = content
 const SKY = '#0a0e1a'
-const POPUP_EXIT_MS = 180 // matches .popup.is-leaving in styles.css
+const POPUP_EXIT_MS = 240 // matches .popup.is-leaving in styles.css
 
 export default function App() {
   const [nearId, setNearId] = useState(null)
@@ -46,6 +46,8 @@ export default function App() {
 
   const onLoaded = useCallback(() => {
     world.ready = true
+    // Warm the cache so a popup's photo is already there while the panel slides in.
+    for (const p of projects) if (p.image) new Image().src = p.image
   }, [])
 
   const close = useCallback(() => {
