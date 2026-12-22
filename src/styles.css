@@ -1,5 +1,6 @@
 /* Tokens and rules: see DESIGN.md */
 :root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ink: #0a0d14;
   --ink-2: #12161f;
   --line: #2a2f3a;
@@ -67,6 +68,23 @@ html { caret-color: var(--sodium); scrollbar-color: var(--line) transparent; }
 .icon-btn { width: 44px; height: 44px; display: grid; place-items: center; color: var(--muted); transition: color 140ms ease-out; }
 .icon-btn:hover { color: var(--paper); }
 .popup-media { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; background: var(--ink-2); }
+.popup-zoom { position: relative; display: block; width: 100%; padding: 0; cursor: zoom-in; overflow: hidden; }
+.popup-zoom .popup-media { transition: transform 600ms var(--ease-out); }
+.popup-zoom:hover .popup-media { transform: scale(1.03); }
+.popup-zoom-hint { transition: opacity 200ms ease-out; }
+.popup-zoom:hover .popup-zoom-hint { opacity: 0; }
+.popup-zoom-hint {
+  position: absolute; right: 8px; bottom: 8px; padding: 4px 8px; border-radius: 2px;
+  background: rgba(10, 13, 20, 0.72); color: var(--paper); font-size: 12px; font-weight: 600;
+}
+.viewer { max-width: none; max-height: none; width: 100vw; height: 100dvh; margin: 0; padding: 0; border: 0; background: transparent; }
+.viewer::backdrop { background: rgba(5, 6, 10, 0.92); animation: fade 320ms var(--ease-out); }
+.viewer[open] img { animation: zoom-in 420ms var(--ease-out); }
+.viewer.is-closing::backdrop { animation: fade-out 220ms ease-in forwards; }
+.viewer.is-closing img, .viewer.is-closing .viewer-close { animation: zoom-out 220ms ease-in forwards; }
+.viewer[open] { display: grid; place-items: center; cursor: zoom-out; }
+.viewer img { width: min(100vw - 32px, (100dvh - 32px) * 2); aspect-ratio: 2 / 1; object-fit: contain; }
+.viewer-close { position: fixed; top: 12px; right: 12px; color: var(--paper); background: rgba(10, 13, 20, 0.72); }
 .popup-placeholder {
   display: grid; place-items: center; border: 1px dashed var(--project); color: var(--muted);
   font-size: 19px;
@@ -79,6 +97,9 @@ html { caret-color: var(--sodium); scrollbar-color: var(--line) transparent; }
 
 @keyframes slide-in { from { opacity: 0; transform: translateX(12px); } }
 @keyframes slide-out { to { opacity: 0; transform: translateX(16px); } }
+@keyframes zoom-in { from { opacity: 0; transform: scale(0.94); } }
+@keyframes zoom-out { to { opacity: 0; transform: scale(0.96); } }
+@keyframes fade-out { to { opacity: 0; } }
 
 @media (max-width: 640px) {
   .popup { top: 84px; left: var(--edge); right: var(--edge); width: auto; max-height: 58dvh; }
@@ -111,7 +132,8 @@ html { caret-color: var(--sodium); scrollbar-color: var(--line) transparent; }
 @keyframes fade { from { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .popup, .popup.is-leaving, .list { animation: none; }
+  .popup, .popup.is-leaving, .list, .viewer::backdrop, .viewer img, .viewer-close { animation: none !important; }
+  .popup-zoom .popup-media { transition: none; transform: none; }
 }
 
 /* Contact popup */

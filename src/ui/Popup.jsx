@@ -3,6 +3,33 @@ import Icon from './Icon.jsx'
 import useSmoothWheel from './useSmoothWheel.js'
 import { CONTACT_FIELDS, PHOTO_SIZE, contactHref, contactLabel } from '../world/layout.js'
 
+// Full-screen view of the photo, so poster text is readable on any screen. Native dialog: Esc, focus trap, top layer.
+const VIEWER_EXIT_MS = 220 // matches .viewer.is-closing in styles.css
+
+function Photo({ src, title }) {
+  const ref = useRef()
+  const close = () => {
+    const d = ref.current
+    if (!d.open || d.classList.contains('is-closing')) return
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return d.close()
+    d.classList.add('is-closing')
+    setTimeout(() => { d.classList.remove('is-closing'); d.close() }, VIEWER_EXIT_MS)
+  }
+  return (
+    <>
+      <button className="popup-zoom" onClick={() => ref.current.showModal()} aria-label={`Perbesar foto ${title}`}>
+        <img className="popup-media" src={src} alt={title} />
+        <span className="popup-zoom-hint">Ketuk untuk perbesar</span>
+      </button>
+      {/* Esc stays here: it closes the photo, not the popup behind it. */}
+      <dialog ref={ref} className="viewer" aria-label={title} onClick={close} onCancel={(e) => { e.preventDefault(); close() }} onKeyDown={(e) => e.key === 'Escape' && e.stopPropagation()}>
+        <img src={src} alt={title} />
+        <button className="icon-btn viewer-close" aria-label="Tutup foto"><Icon name="close" /></button>
+      </dialog>
+    </>
+  )
+}
+
 function Frame({ title, label, color, leaving, onClose, children }) {
   const ref = useRef()
   useSmoothWheel(ref)
@@ -43,7 +70,7 @@ export default function Popup({ project, leaving, onClose }) {
   return (
     <Frame title={title} color={color} leaving={leaving} onClose={onClose}>
       {image ? (
-        <img className="popup-media" src={image} alt={title} />
+        <Photo src={image} title={title} />
       ) : (
         <div className="popup-media popup-placeholder" aria-hidden="true">
           <span className="num">{PHOTO_SIZE[0]} × {PHOTO_SIZE[1]}</span>
