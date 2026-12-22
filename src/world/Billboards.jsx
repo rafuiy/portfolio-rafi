@@ -11,6 +11,9 @@ export const PANEL_Y = 13
 const DIM = 1.1
 const LIT = 1.75
 const NEAR = 12 // full brightness inside this distance
+// Photos stay below the bloom threshold so their text stays readable; only placeholder posters glow.
+const PHOTO_DIM = 0.8
+const PHOTO_LIT = 0.95
 const FAR = 70 // base brightness beyond this distance
 
 const frameMat = new THREE.MeshStandardMaterial({ color: '#15171d', roughness: 0.7, metalness: 0.4 })
@@ -18,6 +21,7 @@ const glowTex = glowTexture()
 const PANEL = new THREE.PlaneGeometry(16, 8)
 const LAMP = new THREE.BoxGeometry(1.6, 0.18, 0.3)
 
+  const [dim, lit] = slot.project.billboard || slot.project.image ? [PHOTO_DIM, PHOTO_LIT] : [DIM, LIT]
 function Billboard({ slot }) {
   const { panel, lamp, glow } = useMemo(() => {
     const p = slot.project
@@ -34,7 +38,7 @@ function Billboard({ slot }) {
   useFrame(() => {
     const d = Math.hypot(slot.road.x - world.car.x, slot.road.z - world.car.z)
     const t = 1 - THREE.MathUtils.smoothstep(d, NEAR, FAR)
-    panel.color.setScalar(THREE.MathUtils.lerp(DIM, LIT, t))
+    panel.color.setScalar(THREE.MathUtils.lerp(dim, lit, t))
     lamp.emissiveIntensity = THREE.MathUtils.lerp(2, 5, t)
     glow.opacity = THREE.MathUtils.lerp(0.12, 0.32, t)
   })

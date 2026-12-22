@@ -93,13 +93,15 @@ const luminance = (hex) => {
 
 // Billboard face: a photo-slot placeholder showing the expected size, replaced by the photo once `image` loads.
 export function billboardTexture(project, [photoW, photoH]) {
+  // 2048 wide so a 1600 px photo is not downscaled; drawing below stays in 1024 x 512 units.
   const c = document.createElement('canvas')
-  c.width = 1024
-  c.height = 512
+  c.width = 2048
+  c.height = 1024
   const g = c.getContext('2d')
+  g.scale(2, 2)
   const tex = new THREE.CanvasTexture(c)
   tex.colorSpace = THREE.SRGBColorSpace
-  tex.anisotropy = 8
+  tex.anisotropy = 16 // three.js clamps to the GPU maximum; keeps text sharp at a slant
   let hasPhoto = false
 
   const drawPoster = () => {
@@ -128,7 +130,8 @@ export function billboardTexture(project, [photoW, photoH]) {
   drawPoster()
   document.fonts?.load('700 120px "Plus Jakarta Sans"').then(drawPoster, () => {})
 
-  if (project.image) {
+  const src = project.billboard || project.image
+  if (src) {
     const img = new Image()
     img.onload = () => {
       hasPhoto = true
@@ -138,7 +141,7 @@ export function billboardTexture(project, [photoW, photoH]) {
       g.drawImage(img, (1024 - w) / 2, (512 - h) / 2, w, h)
       tex.needsUpdate = true
     }
-    img.src = project.image
+    img.src = src
   }
   return tex
 }
