@@ -38,7 +38,7 @@ html { caret-color: var(--sodium); scrollbar-color: var(--line) transparent; }
 .all-btn:hover { border-color: var(--sodium); color: var(--sodium); }
 
 /* Joystick */
-.joystick-wrap { position: fixed; left: var(--edge); bottom: max(20px, env(safe-area-inset-bottom)); }
+.joystick-wrap { position: fixed; right: var(--edge); bottom: max(20px, env(safe-area-inset-bottom)); }
 .joystick {
   width: 120px; height: 120px; border-radius: 50%;
   border: 1px solid rgba(236, 230, 216, 0.28); background: rgba(10, 13, 20, 0.55);
@@ -49,15 +49,15 @@ html { caret-color: var(--sodium); scrollbar-color: var(--line) transparent; }
   background: var(--paper); opacity: 0.9; pointer-events: none;
 }
 .joystick-hint {
-  position: absolute; left: 134px; bottom: 44px; white-space: nowrap; font-size: 13px;
+  position: absolute; right: 134px; bottom: 44px; white-space: nowrap; font-size: 13px;
   padding: 6px 10px; background: var(--ink); border: 1px solid var(--line); border-radius: 2px; color: var(--paper);
 }
 @media (pointer: coarse) { .kbd-only { display: none; } }
 
 /* Popup: printed spec sheet */
 .popup {
-  position: fixed; top: 72px; right: var(--edge); width: min(380px, calc(100vw - 32px));
-  max-height: calc(100dvh - 96px); overflow-y: auto; overscroll-behavior: contain;
+  position: fixed; top: 72px; right: var(--edge); width: min(640px, calc(100vw - 32px));
+  max-height: calc(100dvh - 72px - 164px); overflow-y: auto; /* ends above the joystick */ overscroll-behavior: contain;
   background: var(--ink); border: 1px solid var(--line); border-radius: 2px;
   padding: 14px 18px 18px;
   animation: slide-in 460ms var(--ease-out);

@@ -84,7 +84,7 @@ Per-project color (from `content.json`) is allowed only as a thin rule in the po
 - Roadside trees are one loose row with gaps, so low buildings stay visible from the low camera.
 
 **Joystick**
-- Visible on every device. Plain ring plus a knob. One short hint that disappears after the first input.
+- Visible on every device, bottom right. Plain ring plus a knob. One short hint that disappears after the first input.
 
 ## 6. Banned list (AI slop tells)
 
