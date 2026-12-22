@@ -75,10 +75,12 @@ html { caret-color: var(--sodium); scrollbar-color: var(--line) transparent; }
 .popup.is-photo { padding-top: 18px; }
 .popup-figure { position: relative; }
 .popup-close {
-  position: absolute; top: 8px; right: 8px; z-index: 1; border-radius: 50%;
+  position: absolute; top: 8px; right: 8px; z-index: 1; width: 32px; height: 32px; border-radius: 50%;
   color: var(--paper); background: rgba(10, 13, 20, 0.78); border: 1px solid rgba(255, 255, 255, 0.4);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); transition: background 140ms ease-out, transform 140ms ease-out;
 }
+.popup-close .icon { width: 16px; height: 16px; }
+.popup-close::after { content: ''; position: absolute; inset: -6px; } /* keeps a 44px touch target */
 .popup-close:hover { background: rgba(10, 13, 20, 0.95); transform: scale(1.06); }
 .popup-close:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
 .popup-media { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; background: var(--ink-2); }
