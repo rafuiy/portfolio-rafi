@@ -72,13 +72,6 @@ html { caret-color: var(--sodium); scrollbar-color: var(--line) transparent; }
   font-size: 19px;
 }
 .popup-title { font-size: 29px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; margin-top: 16px; }
-.popup-desc { margin-top: 14px; line-height: 1.55; max-width: 60ch; color: rgba(236, 230, 216, 0.86); }
-.text-btn {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0; color: var(--sodium); font-weight: 600;
-  text-decoration: underline; text-underline-offset: 4px;
-}
-.text-btn:hover { text-decoration-thickness: 2px; }
-.popup-tech { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 600; }
 .popup-links { display: flex; gap: 22px; margin-top: 6px; }
 .popup-links a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: var(--sodium); font-weight: 600; text-underline-offset: 4px; }
 .popup-links a:hover { text-decoration-thickness: 2px; }
@@ -89,10 +82,6 @@ html { caret-color: var(--sodium); scrollbar-color: var(--line) transparent; }
 
 @media (max-width: 640px) {
   .popup { top: 84px; left: var(--edge); right: var(--edge); width: auto; max-height: 58dvh; }
-  /* Long descriptions: three lines, then "Baca selengkapnya" opens the rest and gives the panel more room. */
-  .popup-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
-  .popup-desc.is-open { display: block; -webkit-line-clamp: unset; line-clamp: unset; }
-  .popup:has(.popup-desc.is-open) { max-height: 70dvh; }
   .popup-title { font-size: 23px; }
   @keyframes slide-in { from { opacity: 0; transform: translateY(-10px); } }
   @keyframes slide-out { to { opacity: 0; transform: translateY(-12px); } }

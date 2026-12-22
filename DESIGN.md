@@ -62,9 +62,8 @@ Per-project color (from `content.json`) is allowed only as a thin rule in the po
 
 **Popup (project detail)**
 - Solid `--ink` panel, 1px `--line` border on all sides, 2px radius. The project color appears as a small square swatch beside the index, never as a one-sided bar.
-- Layout: role (top left, level with the × button), image at 2:1, title, description, tech, links. No index number, no year.
+- Layout: × button, image at 2:1, links. No title, role, description or tech text: the photo carries them. No index number, no year.
 - Photo slot: 1600 × 800 px (`PHOTO_SIZE` in `src/world/layout.js`). Without an image the slot shows that size in a dashed frame in the project color, in the popup and on the billboard alike.
-- Tech is plain mono text separated by ` / `. No pill badges.
 - Links are underlined text with a verb ("Lihat demo") and an SVG external icon. No gradient buttons.
 - Every control outside running text is at least 44px tall.
 - Mouse-wheel scrolling inside the popup and the project list eases to its target (`src/ui/useSmoothWheel.js`). It only smooths the distance the user asked for, never hijacks or redirects scroll. Touch, keyboard and scrollbar stay native; off under reduced motion.

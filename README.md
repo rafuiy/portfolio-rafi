@@ -12,7 +12,7 @@ Built with React, Three.js (via React Three Fiber) and Vite. No backend: everyth
 - Procedural low-poly city: towers in the back rows, houses, shops and warehouses near the road.
 - Buildings between the camera and the car (or the nearest billboard) fade out so nothing blocks the view.
 - Double-sided billboards that get brighter as you approach. Bloom only on billboards.
-- Project popup with role, photo, description, tech and links. On mobile, long descriptions collapse behind "Baca selengkapnya".
+- Project popup with the photo and links only; the photo carries the project's name and story.
 - "Semua project" list for visitors who would rather not drive.
 - Contact billboard (email, LinkedIn, GitHub, Instagram) between the last project and project 01.
 - Loading screen with the car driving along a progress line that only advances on real load steps.

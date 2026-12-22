@@ -1,32 +1,7 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 import Icon from './Icon.jsx'
 import useSmoothWheel from './useSmoothWheel.js'
 import { CONTACT_FIELDS, PHOTO_SIZE, contactHref, contactLabel } from '../world/layout.js'
-
-// Clamped to a few lines on small screens (CSS); the toggle only appears when the text is actually cut off.
-function Description({ text }) {
-  const ref = useRef()
-  const [open, setOpen] = useState(false)
-  const [clamped, setClamped] = useState(false)
-  useLayoutEffect(() => {
-    const el = ref.current
-    const check = () => setClamped(el.scrollHeight > el.clientHeight + 1)
-    check()
-    const ro = new ResizeObserver(check)
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [text])
-  return (
-    <>
-      <p ref={ref} id="popup-desc" className={`popup-desc${open ? ' is-open' : ''}`}>{text}</p>
-      {(clamped || open) && (
-        <button className="text-btn" aria-expanded={open} aria-controls="popup-desc" onClick={() => setOpen((o) => !o)}>
-          {open ? 'Ringkas' : 'Baca selengkapnya'}
-        </button>
-      )}
-    </>
-  )
-}
 
 function Frame({ title, label, color, leaving, onClose, children }) {
   const ref = useRef()
@@ -63,19 +38,17 @@ function Contact({ project, leaving, onClose }) {
 
 export default function Popup({ project, leaving, onClose }) {
   if (project.kind === 'contact') return <Contact project={project} leaving={leaving} onClose={onClose} />
-  const { title, role, description, tech, image, color, links } = project
+  // Photo only: the billboard poster already carries the project's name and story.
+  const { title, image, color, links } = project
   return (
-    <Frame title={title} label={role} color={color} leaving={leaving} onClose={onClose}>
+    <Frame title={title} color={color} leaving={leaving} onClose={onClose}>
       {image ? (
-        <img className="popup-media" src={image} alt="" />
+        <img className="popup-media" src={image} alt={title} />
       ) : (
         <div className="popup-media popup-placeholder" aria-hidden="true">
           <span className="num">{PHOTO_SIZE[0]} × {PHOTO_SIZE[1]}</span>
         </div>
       )}
-      <h2 className="popup-title">{title}</h2>
-      <Description text={description} />
-      <p className="popup-tech">{tech.join(' / ')}</p>
       {(links.demo || links.repo) && (
         <p className="popup-links">
           {links.demo && <a href={links.demo} target="_blank" rel="noreferrer">Lihat demo <Icon name="external" /></a>}
