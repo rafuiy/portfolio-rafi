@@ -44,10 +44,8 @@ Each entry in `projects` becomes one billboard, in order around the loop:
 |---------------|-----------------------------------------------------------------------------|
 | `id`          | Unique id, e.g. `project-01`                                                |
 | `title`       | Project name                                                                |
-| `role`        | Your role, shown top left in the popup                                      |
-| `description` | Two or three sentences: the problem, what you built, the result             |
-| `tech`        | List of technologies, shown as `React / Node.js / PostgreSQL`               |
 | `image`       | Path to the project photo (see below), or `""` for the size placeholder     |
+| `billboard`   | Optional photo for the billboard only (e.g. a dark version); falls back to `image` |
 | `color`       | Project color, used for the placeholder and the light under the billboard   |
 | `links.demo`  | Live demo URL, or `""` to hide                                              |
 | `links.repo`  | Source code URL, or `""` to hide                                            |

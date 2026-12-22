@@ -3,24 +3,18 @@
     "name": "Rafi",
     "role": "Software Developer",
     "links": {
-      "email": "nama@email.com",
-      "linkedin": "https://www.linkedin.com/in/username",
-      "github": "https://github.com/username",
-      "instagram": "https://www.instagram.com/username"
+      "email": "rafiputra.fa@gmail.com",
+      "linkedin": "https://www.linkedin.com/in/rafiputrafauzi",
+      "github": "https://github.com/rafuiy",
+      "instagram": "https://www.instagram.com/raf.putr"
     }
   },
   "projects": [
     {
       "id": "project-01",
-      "title": "Nama Project 01",
-      "role": "Peran kamu di project ini",
-      "description": "Deskripsi singkat project 01. Jelaskan masalah yang diselesaikan, apa yang kamu bangun, dan hasilnya dalam dua sampai tiga kalimat.",
-      "tech": [
-        "React",
-        "Node.js",
-        "PostgreSQL"
-      ],
-      "image": "",
+      "title": "Active Mandarin",
+      "image": "/projects/active-mandarin-light.webp",
+      "billboard": "/projects/active-mandarin-dark.webp",
       "color": "#d9482b",
       "links": {
         "demo": "",
@@ -29,15 +23,9 @@
     },
     {
       "id": "project-02",
-      "title": "Nama Project 02",
-      "role": "Peran kamu di project ini",
-      "description": "Deskripsi singkat project 02. Jelaskan masalah yang diselesaikan, apa yang kamu bangun, dan hasilnya dalam dua sampai tiga kalimat.",
-      "tech": [
-        "React",
-        "Node.js",
-        "PostgreSQL"
-      ],
-      "image": "",
+      "title": "GrowthSkill",
+      "image": "/projects/growthskill-light.webp",
+      "billboard": "/projects/growthskill-dark.webp",
       "color": "#e8b04a",
       "links": {
         "demo": "",
@@ -46,15 +34,9 @@
     },
     {
       "id": "project-03",
-      "title": "Nama Project 03",
-      "role": "Peran kamu di project ini",
-      "description": "Deskripsi singkat project 03. Jelaskan masalah yang diselesaikan, apa yang kamu bangun, dan hasilnya dalam dua sampai tiga kalimat.",
-      "tech": [
-        "React",
-        "Node.js",
-        "PostgreSQL"
-      ],
-      "image": "",
+      "title": "GuruMusik",
+      "image": "/projects/gurumusik-light.webp",
+      "billboard": "/projects/gurumusik-dark.webp",
       "color": "#3f7d6e",
       "links": {
         "demo": "",
@@ -63,15 +45,9 @@
     },
     {
       "id": "project-04",
-      "title": "Nama Project 04",
-      "role": "Peran kamu di project ini",
-      "description": "Deskripsi singkat project 04. Jelaskan masalah yang diselesaikan, apa yang kamu bangun, dan hasilnya dalam dua sampai tiga kalimat.",
-      "tech": [
-        "React",
-        "Node.js",
-        "PostgreSQL"
-      ],
-      "image": "",
+      "title": "GuruMusik Games",
+      "image": "/projects/gurumusik-games-light.webp",
+      "billboard": "/projects/gurumusik-games-dark.webp",
       "color": "#2f5d8a",
       "links": {
         "demo": "",
@@ -80,15 +56,9 @@
     },
     {
       "id": "project-05",
-      "title": "Nama Project 05",
-      "role": "Peran kamu di project ini",
-      "description": "Deskripsi singkat project 05. Jelaskan masalah yang diselesaikan, apa yang kamu bangun, dan hasilnya dalam dua sampai tiga kalimat.",
-      "tech": [
-        "React",
-        "Node.js",
-        "PostgreSQL"
-      ],
-      "image": "",
+      "title": "GuruMusik Internal",
+      "image": "/projects/gurumusik-internal-light.webp",
+      "billboard": "/projects/gurumusik-internal-dark.webp",
       "color": "#c9c2b0",
       "links": {
         "demo": "",
@@ -97,15 +67,9 @@
     },
     {
       "id": "project-06",
-      "title": "Nama Project 06",
-      "role": "Peran kamu di project ini",
-      "description": "Deskripsi singkat project 06. Jelaskan masalah yang diselesaikan, apa yang kamu bangun, dan hasilnya dalam dua sampai tiga kalimat.",
-      "tech": [
-        "React",
-        "Node.js",
-        "PostgreSQL"
-      ],
-      "image": "",
+      "title": "JMS Operasional",
+      "image": "/projects/jms-operasional-light.webp",
+      "billboard": "/projects/jms-operasional-dark.webp",
       "color": "#8a3b2e",
       "links": {
         "demo": "",
@@ -114,15 +78,9 @@
     },
     {
       "id": "project-07",
-      "title": "Nama Project 07",
-      "role": "Peran kamu di project ini",
-      "description": "Deskripsi singkat project 07. Jelaskan masalah yang diselesaikan, apa yang kamu bangun, dan hasilnya dalam dua sampai tiga kalimat.",
-      "tech": [
-        "React",
-        "Node.js",
-        "PostgreSQL"
-      ],
-      "image": "",
+      "title": "Mikrotrans Bambu Apus",
+      "image": "/projects/mikrotrans-bambu-apus-light.webp",
+      "billboard": "/projects/mikrotrans-bambu-apus-dark.webp",
       "color": "#5c7a3a",
       "links": {
         "demo": "",
@@ -131,15 +89,9 @@
     },
     {
       "id": "project-08",
-      "title": "Nama Project 08",
-      "role": "Peran kamu di project ini",
-      "description": "Deskripsi singkat project 08. Jelaskan masalah yang diselesaikan, apa yang kamu bangun, dan hasilnya dalam dua sampai tiga kalimat.",
-      "tech": [
-        "React",
-        "Node.js",
-        "PostgreSQL"
-      ],
-      "image": "",
+      "title": "Ticketing Seating",
+      "image": "/projects/ticketing-seating-light.webp",
+      "billboard": "/projects/ticketing-seating-dark.webp",
       "color": "#b5654a",
       "links": {
         "demo": "",
@@ -148,33 +100,10 @@
     },
     {
       "id": "project-09",
-      "title": "Nama Project 09",
-      "role": "Peran kamu di project ini",
-      "description": "Deskripsi singkat project 09. Jelaskan masalah yang diselesaikan, apa yang kamu bangun, dan hasilnya dalam dua sampai tiga kalimat.",
-      "tech": [
-        "React",
-        "Node.js",
-        "PostgreSQL"
-      ],
-      "image": "",
+      "title": "UG Lost & Found",
+      "image": "/projects/ug-lost-found-light.webp",
+      "billboard": "/projects/ug-lost-found-dark.webp",
       "color": "#2e6f7a",
-      "links": {
-        "demo": "",
-        "repo": ""
-      }
-    },
-    {
-      "id": "project-10",
-      "title": "Nama Project 10",
-      "role": "Peran kamu di project ini",
-      "description": "Deskripsi singkat project 10. Jelaskan masalah yang diselesaikan, apa yang kamu bangun, dan hasilnya dalam dua sampai tiga kalimat.",
-      "tech": [
-        "React",
-        "Node.js",
-        "PostgreSQL"
-      ],
-      "image": "",
-      "color": "#d1a35a",
       "links": {
         "demo": "",
         "repo": ""
