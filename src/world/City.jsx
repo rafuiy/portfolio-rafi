@@ -7,6 +7,15 @@ import { mulberry32, windowTexture, glowTexture } from './textures.js'
 import { world } from './state.js'
 
 const BOX = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0)
+// Box faces regrouped as [sides, top + bottom]: a two-material box costs 2 draw calls instead of 6.
+{
+  const idx = BOX.index.array
+  const faces = [0, 1, 4, 5, 2, 3].flatMap((f) => Array.from(idx.subarray(f * 6, f * 6 + 6)))
+  BOX.setIndex(faces)
+  BOX.clearGroups()
+  BOX.addGroup(0, 24, 0)
+  BOX.addGroup(24, 12, 1)
+}
 const ROOF = new THREE.ConeGeometry(0.72, 1, 4).rotateY(Math.PI / 4).translate(0, 0.5, 0)
 // Gable roof: triangular prism, ridge along local z (gable end faces the road).
 const GABLE = new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-0.5, 0), new THREE.Vector2(0.5, 0), new THREE.Vector2(0, 1)]), {
@@ -69,14 +78,14 @@ function buildCity() {
       if (t.unit) map.repeat.set(Math.max(1, Math.round(w / t.unit[0])), Math.max(1, Math.round(h / t.unit[1])))
       map.needsUpdate = true
       const side = new THREE.MeshStandardMaterial({
-        color: LOW.has(type) ? BODY_LOW : BODY, roughness: 0.95, emissive: '#ffffff', emissiveMap: map, emissiveIntensity: 0.85, transparent: true,
+        color: LOW.has(type) ? BODY_LOW : BODY, roughness: 0.95, emissive: '#ffffff', emissiveMap: map, emissiveIntensity: 0.85,
       })
-      const top = new THREE.MeshStandardMaterial({ color: LOW.has(type) ? TOP_LOW : TOP, roughness: 1, transparent: true })
+      const top = new THREE.MeshStandardMaterial({ color: LOW.has(type) ? TOP_LOW : TOP, roughness: 1 })
       const mats = [side, top]
       const b = {
         type, x, z, w, d: dd, h, radius, mats, opacity: 1,
         rotY: Math.atan2(points[i].x - x, points[i].z - z), // local +z faces the road
-        boxMats: [side, side, top, top, side, side],
+        boxMats: [side, top],
         top,
       }
       if (type === 'tower' && rng() < 0.5) b.crown = 3 + rng() * 6
@@ -85,13 +94,13 @@ function buildCity() {
         b.gable = rng() < 0.7
         if (rng() < 0.4) b.chimney = [(rng() - 0.5) * b.w * 0.5, (rng() - 0.5) * b.d * 0.4]
         if (rng() < 0.5) {
-          b.porch = new THREE.MeshStandardMaterial({ color: '#000', emissive: '#ffcf8a', emissiveIntensity: 1.6, transparent: true })
+          b.porch = new THREE.MeshStandardMaterial({ color: '#000', emissive: '#ffcf8a', emissiveIntensity: 1.6 })
           mats.push(b.porch)
         }
       }
       if (type === 'shop') {
-        b.awning = new THREE.MeshStandardMaterial({ color: AWNINGS[Math.floor(rng() * AWNINGS.length)], roughness: 1, transparent: true })
-        b.sign = new THREE.MeshStandardMaterial({ color: '#000', emissive: '#ffcf8a', emissiveIntensity: 1.1, transparent: true })
+        b.awning = new THREE.MeshStandardMaterial({ color: AWNINGS[Math.floor(rng() * AWNINGS.length)], roughness: 1 })
+        b.sign = new THREE.MeshStandardMaterial({ color: '#000', emissive: '#ffcf8a', emissiveIntensity: 1.1 })
         mats.push(b.awning, b.sign)
       }
       items.push(b)
@@ -110,7 +119,7 @@ function gasStation(f) {
   const s = outwardSign(i)
   const x = points[i].x + n.x * s * STATION.setback
   const z = points[i].z + n.z * s * STATION.setback
-  const m = (o) => new THREE.MeshStandardMaterial({ roughness: 0.9, transparent: true, ...o })
+  const m = (o) => new THREE.MeshStandardMaterial({ roughness: 0.9, ...o })
   const lit = (color, emissiveIntensity) => m({ color: '#000', emissive: color, emissiveIntensity })
   const store = windowTexture(6, 2, 0.8, 99)
   const g = {
@@ -150,7 +159,7 @@ function GasStation({ b }) {
           <mesh geometry={BOX} position={[0, 1.1, 1.11]} scale={[0.6, 0.35, 0.02]} material={g.screen} />
         </group>
       ))}
-      <mesh geometry={BOX} position={[0, 0, -6]} scale={[11, 4.5, 6]} material={[g.storeSide, g.storeSide, g.storeTop, g.storeTop, g.storeSide, g.storeSide]} />
+      <mesh geometry={BOX} position={[0, 0, -6]} scale={[11, 4.5, 6]} material={[g.storeSide, g.storeTop]} />
       <mesh geometry={GROUND_GLOW} position={[0, 0.05, 3]} scale={[22, 1, 18]} material={g.glow} />
     </group>
   )
@@ -206,9 +215,15 @@ export default function City() {
       const target = hit ? FADED : 1
       if (Math.abs(target - b.opacity) < 0.002) continue
       b.opacity += (target - b.opacity) * k
+      const fading = b.opacity < 0.98
       for (const m of b.mats) {
         m.opacity = b.opacity
-        m.depthWrite = b.opacity > 0.98
+        m.depthWrite = !fading
+        // Opaque unless fading: opaque meshes draw front to back and skip hidden pixels, a big saving on phones.
+        if (m.blending === THREE.NormalBlending && m.transparent !== fading) {
+          m.transparent = fading
+          m.needsUpdate = true
+        }
       }
     }
   })
