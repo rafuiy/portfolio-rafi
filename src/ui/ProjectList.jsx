@@ -19,7 +19,6 @@ export default function ProjectList({ projects, contact, onPick, onClose }) {
             <button className="list-row" onClick={() => onPick(p.id)} style={{ '--project': p.color }}>
               <span className="num list-index">{pad(i + 1)}</span>
               <span className="list-title">{p.title}</span>
-              <span className="list-tech">{p.tech.join(' / ')}</span>
             </button>
           </li>
         ))}
