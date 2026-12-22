@@ -72,6 +72,15 @@ html { caret-color: var(--sodium); scrollbar-color: var(--line) transparent; }
 .popup.is-leaving { animation: slide-out 240ms cubic-bezier(0.4, 0, 0.9, 0.4) forwards; pointer-events: none; }
 .icon-btn { width: 44px; height: 44px; display: grid; place-items: center; color: var(--muted); transition: color 140ms ease-out; }
 .icon-btn:hover { color: var(--paper); }
+.popup.is-photo { padding-top: 18px; }
+.popup-figure { position: relative; }
+.popup-close {
+  position: absolute; top: 8px; right: 8px; z-index: 1; border-radius: 50%;
+  color: var(--paper); background: rgba(10, 13, 20, 0.78); border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); transition: background 140ms ease-out, transform 140ms ease-out;
+}
+.popup-close:hover { background: rgba(10, 13, 20, 0.95); transform: scale(1.06); }
+.popup-close:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
 .popup-media { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; background: var(--ink-2); }
 .popup-zoom { position: relative; display: block; width: 100%; padding: 0; cursor: zoom-in; overflow: hidden; }
 .popup-zoom .popup-media { transition: transform 600ms var(--ease-out); }

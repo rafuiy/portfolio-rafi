@@ -30,15 +30,17 @@ function Photo({ src, title }) {
   )
 }
 
-function Frame({ title, label, color, leaving, onClose, children }) {
+function Frame({ title, label, color, leaving, onClose, head = true, children }) {
   const ref = useRef()
   useSmoothWheel(ref)
   return (
-    <aside ref={ref} className={`popup${leaving ? ' is-leaving' : ''}`} style={{ '--project': color }} aria-live="polite" aria-label={title}>
-      <header className="popup-head">
-        <span className="popup-label">{label}</span>
-        <button className="icon-btn" onClick={onClose} aria-label="Tutup detail"><Icon name="close" /></button>
-      </header>
+    <aside ref={ref} className={`popup${head ? '' : ' is-photo'}${leaving ? ' is-leaving' : ''}`} style={{ '--project': color }} aria-live="polite" aria-label={title}>
+      {head && (
+        <header className="popup-head">
+          <span className="popup-label">{label}</span>
+          <button className="icon-btn" onClick={onClose} aria-label="Tutup detail"><Icon name="close" /></button>
+        </header>
+      )}
       {children}
     </aside>
   )
@@ -68,14 +70,18 @@ export default function Popup({ project, leaving, onClose }) {
   // Photo only: the billboard poster already carries the project's name and story.
   const { title, image, color, links } = project
   return (
-    <Frame title={title} color={color} leaving={leaving} onClose={onClose}>
-      {image ? (
-        <Photo src={image} title={title} />
-      ) : (
-        <div className="popup-media popup-placeholder" aria-hidden="true">
-          <span className="num">{PHOTO_SIZE[0]} × {PHOTO_SIZE[1]}</span>
-        </div>
-      )}
+    <Frame title={title} color={color} leaving={leaving} onClose={onClose} head={false}>
+      {/* Close sits on the photo so the panel needs no empty header row. */}
+      <div className="popup-figure">
+        {image ? (
+          <Photo src={image} title={title} />
+        ) : (
+          <div className="popup-media popup-placeholder" aria-hidden="true">
+            <span className="num">{PHOTO_SIZE[0]} × {PHOTO_SIZE[1]}</span>
+          </div>
+        )}
+        <button className="icon-btn popup-close" onClick={onClose} aria-label="Tutup detail"><Icon name="close" /></button>
+      </div>
       {(links.demo || links.repo) && (
         <p className="popup-links">
           {links.demo && <a href={links.demo} target="_blank" rel="noreferrer">Lihat demo <Icon name="external" /></a>}
