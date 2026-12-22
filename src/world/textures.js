@@ -145,39 +145,3 @@ export function billboardTexture(project, [photoW, photoH]) {
   }
   return tex
 }
-
-// Contact billboard: name, then one line per filled link.
-export function contactTexture(owner, fields, label) {
-  const c = document.createElement('canvas')
-  c.width = 1024
-  c.height = 512
-  const g = c.getContext('2d')
-  const tex = new THREE.CanvasTexture(c)
-  tex.colorSpace = THREE.SRGBColorSpace
-  tex.anisotropy = 8
-  const draw = () => {
-    g.fillStyle = '#ffb54a'
-    g.fillRect(0, 0, 1024, 512)
-    g.fillStyle = '#0a0d14'
-    g.font = "800 120px 'Plus Jakarta Sans', sans-serif"
-    g.fillText('Kontak', 48, 140)
-    g.font = "600 34px 'Plus Jakarta Sans', sans-serif"
-    g.fillStyle = '#3a2a12'
-    g.fillText(owner.name, 52, 196)
-    const rows = fields.filter(([k]) => owner.links[k])
-    rows.forEach(([k, name], r) => {
-      const y = 286 + r * 62
-      g.fillStyle = '#3a2a12'
-      g.font = "600 26px 'Plus Jakarta Sans', sans-serif"
-      g.fillText(name.toUpperCase(), 52, y)
-      g.fillStyle = '#0a0d14'
-      g.font = "700 38px 'Plus Jakarta Sans', sans-serif"
-      g.fillText(label(owner.links[k]), 270, y)
-    })
-    tex.needsUpdate = true
-  }
-  draw()
-  document.fonts?.load('800 120px "Plus Jakarta Sans"').then(draw, () => {})
-  return tex
-}
-

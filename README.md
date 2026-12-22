@@ -65,7 +65,7 @@ Until an image is set, the billboard and popup show `1600 × 800` in a dashed fr
 
 ### Contact
 
-`owner.name` appears on the contact billboard. Fill in `owner.links` (`email`, `linkedin`, `github`, `instagram`); any link left empty is hidden.
+The contact billboard shows `public/projects/contact.webp` (set in `src/world/layout.js`). Fill in `owner.links` (`email`, `linkedin`, `github`, `instagram`) for the contact popup; any link left empty is hidden.
 
 ## Tuning
 

@@ -1,9 +1,8 @@
 import { useMemo } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
-import content from '../data/content.json'
-import { slots, CONTACT_FIELDS, PHOTO_SIZE, contactLabel } from './layout.js'
-import { billboardTexture, contactTexture, glowTexture } from './textures.js'
+import { slots, PHOTO_SIZE } from './layout.js'
+import { billboardTexture, glowTexture } from './textures.js'
 import { world } from './state.js'
 
 export const PANEL_Y = 13
@@ -11,21 +10,21 @@ export const PANEL_Y = 13
 const DIM = 1.1
 const LIT = 1.75
 const NEAR = 12 // full brightness inside this distance
+const FAR = 70 // base brightness beyond this distance
 // Photos stay below the bloom threshold so their text stays readable; only placeholder posters glow.
 const PHOTO_DIM = 0.8
 const PHOTO_LIT = 0.95
-const FAR = 70 // base brightness beyond this distance
 
 const frameMat = new THREE.MeshStandardMaterial({ color: '#15171d', roughness: 0.7, metalness: 0.4 })
 const glowTex = glowTexture()
 const PANEL = new THREE.PlaneGeometry(16, 8)
 const LAMP = new THREE.BoxGeometry(1.6, 0.18, 0.3)
 
-  const [dim, lit] = slot.project.billboard || slot.project.image ? [PHOTO_DIM, PHOTO_LIT] : [DIM, LIT]
 function Billboard({ slot }) {
+  const [dim, lit] = slot.project.billboard || slot.project.image ? [PHOTO_DIM, PHOTO_LIT] : [DIM, LIT]
   const { panel, lamp, glow } = useMemo(() => {
     const p = slot.project
-    const map = p.kind === 'contact' ? contactTexture(content.owner, CONTACT_FIELDS, contactLabel) : billboardTexture(p, PHOTO_SIZE)
+    const map = billboardTexture(p, PHOTO_SIZE)
     return {
       panel: new THREE.MeshBasicMaterial({ map, toneMapped: false }),
       lamp: new THREE.MeshStandardMaterial({ color: '#000', emissive: '#fff1d6', emissiveIntensity: 2 }),
