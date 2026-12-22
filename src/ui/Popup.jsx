@@ -48,7 +48,7 @@ function Contact({ project, leaving, onClose }) {
   const rows = CONTACT_FIELDS.filter(([k]) => project.links[k])
   return (
     <Frame title="Kontak" color="var(--sodium)" leaving={leaving} onClose={onClose}>
-      <h2 className="popup-title">Mari ngobrol</h2>
+      <h2 className="popup-title">Mari terhubung</h2>
       <ul className="contact-list">
         {rows.map(([k, name]) => (
           <li key={k}>
