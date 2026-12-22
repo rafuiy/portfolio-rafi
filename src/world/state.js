@@ -8,7 +8,7 @@ export const world = {
   ready: false, // input is ignored until the loader has gone
 }
 
-// Phones and tablets: smaller GPUs, so the scene trades some sharpness for a steady frame rate.
+// Phones and tablets: smaller GPUs, so render resolution adapts to the frame rate (see dpr.js).
 export const LOW_POWER = matchMedia('(pointer: coarse)').matches
 
 export const input = { joyX: 0, joyY: 0, keys: new Set(), touched: false }
