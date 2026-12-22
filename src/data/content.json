@@ -11,11 +11,11 @@
   },
   "projects": [
     {
-      "id": "project-01",
-      "title": "Active Mandarin",
-      "image": "/projects/active-mandarin-light.webp",
-      "billboard": "/projects/active-mandarin-dark.webp",
-      "color": "#d9482b",
+      "id": "project-03",
+      "title": "GuruMusik",
+      "image": "/projects/gurumusik-light.webp",
+      "billboard": "/projects/gurumusik-dark.webp",
+      "color": "#3f7d6e",
       "links": {
         "demo": "",
         "repo": ""
@@ -33,22 +33,11 @@
       }
     },
     {
-      "id": "project-03",
-      "title": "GuruMusik",
-      "image": "/projects/gurumusik-light.webp",
-      "billboard": "/projects/gurumusik-dark.webp",
-      "color": "#3f7d6e",
-      "links": {
-        "demo": "",
-        "repo": ""
-      }
-    },
-    {
-      "id": "project-04",
-      "title": "GuruMusik Games",
-      "image": "/projects/gurumusik-games-light.webp",
-      "billboard": "/projects/gurumusik-games-dark.webp",
-      "color": "#2f5d8a",
+      "id": "project-01",
+      "title": "Active Mandarin",
+      "image": "/projects/active-mandarin-light.webp",
+      "billboard": "/projects/active-mandarin-dark.webp",
+      "color": "#d9482b",
       "links": {
         "demo": "",
         "repo": ""
@@ -104,6 +93,17 @@
       "image": "/projects/ug-lost-found-light.webp",
       "billboard": "/projects/ug-lost-found-dark.webp",
       "color": "#2e6f7a",
+      "links": {
+        "demo": "",
+        "repo": ""
+      }
+    },
+    {
+      "id": "project-04",
+      "title": "GuruMusik Games",
+      "image": "/projects/gurumusik-games-light.webp",
+      "billboard": "/projects/gurumusik-games-dark.webp",
+      "color": "#2f5d8a",
       "links": {
         "demo": "",
         "repo": ""
