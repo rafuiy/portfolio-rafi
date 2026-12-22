@@ -93,7 +93,7 @@ export default function App() {
   return (
     <>
       {sceneMounted && (
-        <Canvas dpr={LOW_POWER ? MOBILE_DPR : [1, 1.75]} gl={{ antialias: false }} camera={{ fov: 50, near: 0.5, far: 600, position: [0, 30, -40] }}>
+        <Canvas dpr={LOW_POWER ? MOBILE_DPR : [1, 1.75]} gl={{ antialias: false }} camera={{ fov: 50, near: 0.5, far: 360, /* fog is solid sky colour from 340 */ position: [0, 30, -40] }}>
           <color attach="background" args={[SKY]} />
           <fog attach="fog" args={[SKY, 110, 340]} />
           <hemisphereLight args={['#3a4a7a', '#141824', 1.6]} />
