@@ -8,6 +8,9 @@ export const world = {
   ready: false, // input is ignored until the loader has gone
 }
 
+// Phones and tablets: smaller GPUs, so the scene trades some sharpness for a steady frame rate.
+export const LOW_POWER = matchMedia('(pointer: coarse)').matches
+
 export const input = { joyX: 0, joyY: 0, keys: new Set(), touched: false }
 
 const KEYMAP = {

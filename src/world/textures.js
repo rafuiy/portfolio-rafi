@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { LOW_POWER } from './state.js'
 
 export function mulberry32(seed) {
   return () => {
@@ -94,11 +95,13 @@ const luminance = (hex) => {
 // Billboard face: a photo-slot placeholder showing the expected size, replaced by the photo once `image` loads.
 export function billboardTexture(project, [photoW, photoH]) {
   // 2048 wide so a 1600 px photo is not downscaled; drawing below stays in 1024 x 512 units.
+  // Low-power devices get 1024 wide: a quarter of the GPU memory, still sharp at phone sizes.
+  const k = LOW_POWER ? 1 : 2
   const c = document.createElement('canvas')
-  c.width = 2048
-  c.height = 1024
+  c.width = 1024 * k
+  c.height = 512 * k
   const g = c.getContext('2d')
-  g.scale(2, 2)
+  g.scale(k, k)
   const tex = new THREE.CanvasTexture(c)
   tex.colorSpace = THREE.SRGBColorSpace
   tex.anisotropy = 16 // three.js clamps to the GPU maximum; keeps text sharp at a slant

@@ -8,7 +8,7 @@ import City from './world/City.jsx'
 import Props from './world/Props.jsx'
 import Billboards from './world/Billboards.jsx'
 import Car from './world/Car.jsx'
-import { world } from './world/state.js'
+import { world, LOW_POWER } from './world/state.js'
 import { entries } from './world/layout.js'
 import Loader, { SceneReady } from './ui/Loader.jsx'
 import Joystick from './ui/Joystick.jsx'
@@ -71,7 +71,7 @@ export default function App() {
   return (
     <>
       {sceneMounted && (
-        <Canvas dpr={[1, 1.75]} gl={{ antialias: false }} camera={{ fov: 50, near: 0.5, far: 600, position: [0, 30, -40] }}>
+        <Canvas dpr={LOW_POWER ? [1, 1.25] : [1, 1.75]} gl={{ antialias: false }} camera={{ fov: 50, near: 0.5, far: 600, position: [0, 30, -40] }}>
           <color attach="background" args={[SKY]} />
           <fog attach="fog" args={[SKY, 110, 340]} />
           <hemisphereLight args={['#3a4a7a', '#141824', 1.6]} />
@@ -82,7 +82,7 @@ export default function App() {
           <Billboards />
           <Car onNear={onNear} />
           <SceneReady onReady={() => setSceneReady(true)} />
-          <EffectComposer multisampling={4}>
+          <EffectComposer multisampling={LOW_POWER ? 0 : 4}>
             <Bloom mipmapBlur intensity={1.1} luminanceThreshold={0.95} luminanceSmoothing={0.2} />
             <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
             <Vignette offset={0.3} darkness={0.6} />
