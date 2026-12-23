@@ -1,18 +1,40 @@
 import { useEffect, useRef, useState } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
+import * as THREE from 'three'
 import { sideSvg } from '../world/carBody.js'
+import { getCity } from '../world/City.jsx'
+import { photoLoads } from '../world/textures.js'
 
-const FRAMES_BEFORE_READY = 8 // let shaders compile and the first frames settle before revealing
+const FRAMES_BEFORE_READY = 8 // let the first frames settle before revealing
+const PHOTO_WAIT_MS = 8000 // a slow or missing photo must not hold the loader forever
+const TEXTURE_SLOTS = ['map', 'emissiveMap', 'alphaMap']
 
-// Lives inside <Canvas>: compiles every material up front, then reports after a few real frames.
+// Lives inside <Canvas>. Does the first-drive work while the loader still covers the scene:
+// waits for billboard photos, compiles every shader (also the see-through variant buildings use when fading),
+// and uploads every texture to the GPU, so nothing stalls the first lap.
 export function SceneReady({ onReady }) {
   const { gl, scene, camera } = useThree()
-  const frames = useRef(0)
+  const frames = useRef(-1) // -1: still preparing
   useEffect(() => {
-    gl.compile(scene, camera)
+    let alive = true
+    const timeout = new Promise((r) => setTimeout(r, PHOTO_WAIT_MS))
+    ;(async () => {
+      await Promise.race([Promise.all(photoLoads), timeout])
+      const flip = getCity().flatMap((b) => b.mats).filter((m) => !m.transparent && m.blending === THREE.NormalBlending)
+      const setSeeThrough = (on) => flip.forEach((m) => { m.transparent = on; m.needsUpdate = true })
+      setSeeThrough(true)
+      await gl.compileAsync(scene, camera)
+      setSeeThrough(false)
+      await gl.compileAsync(scene, camera)
+      scene.traverse((o) => {
+        for (const m of [o.material].flat()) for (const k of TEXTURE_SLOTS) if (m?.[k]) gl.initTexture(m[k])
+      })
+      if (alive) frames.current = 0
+    })()
+    return () => { alive = false }
   }, [gl, scene, camera])
   useFrame(() => {
-    if (++frames.current === FRAMES_BEFORE_READY) onReady()
+    if (frames.current >= 0 && ++frames.current === FRAMES_BEFORE_READY) onReady()
   })
   return null
 }

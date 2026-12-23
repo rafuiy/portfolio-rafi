@@ -91,6 +91,9 @@ const luminance = (hex) => {
   return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255
 }
 
+// Billboard photos still loading; the loader waits on these so no photo pops in after the reveal.
+export const photoLoads = []
+
 // Billboard face: a photo-slot placeholder showing the expected size, replaced by the photo once `image` loads.
 export function billboardTexture(project, [photoW, photoH]) {
   // 2048 wide so a 1600 px photo is not downscaled; drawing below stays in 1024 x 512 units.
@@ -133,6 +136,9 @@ export function billboardTexture(project, [photoW, photoH]) {
   const src = project.billboard || project.image
   if (src) {
     const img = new Image()
+    let settle
+    photoLoads.push(new Promise((resolve) => (settle = resolve)))
+    img.onerror = () => settle()
     img.onload = () => {
       hasPhoto = true
       const s = Math.max(1024 / img.width, 512 / img.height)
@@ -140,6 +146,7 @@ export function billboardTexture(project, [photoW, photoH]) {
       const h = img.height * s
       g.drawImage(img, (1024 - w) / 2, (512 - h) / 2, w, h)
       tex.needsUpdate = true
+      settle()
     }
     img.src = src
   }

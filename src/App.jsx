@@ -25,10 +25,10 @@ const MOBILE_DPR_MIN = Math.min(MOBILE_DPR, 1.25)
 
 function AdaptiveDpr() {
   const setDpr = useThree((s) => s.setDpr)
-  const m = useRef({ dpr: MOBILE_DPR, frames: 0, time: -2 }) // first 2 s skipped: shader compile and loader
+  const m = useRef({ dpr: MOBILE_DPR, frames: 0, time: -1 }) // first second after the loader skipped
   useFrame((_, delta) => {
     const s = m.current
-    if (delta > 0.25) return // tab was hidden; not a real frame
+    if (!world.ready || delta > 0.25) return // loader frames and hidden-tab gaps are not real driving frames
     s.time += delta
     if (s.time <= 0) return
     s.frames++
