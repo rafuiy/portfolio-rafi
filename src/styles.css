@@ -164,36 +164,52 @@ html { caret-color: var(--sodium); scrollbar-color: var(--line) transparent; }
 .contact-list a:hover { color: var(--sodium); text-decoration: underline; text-underline-offset: 4px; }
 .contact-list .icon { width: 14px; height: 14px; color: var(--muted); }
 
-/* Loader: one line filling as real steps finish, then the scene shows through */
-.loader {
-  position: fixed; inset: 0; z-index: 10; display: grid; place-items: center;
-  background: var(--ink); transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1);
+/* Intro: a welcome screen that covers loading; the start button appears once the scene is ready */
+.intro {
+  position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 24px;
+  background: var(--ink); transition: opacity 1300ms var(--ease-out) 350ms;
 }
-.loader.is-done { opacity: 0; pointer-events: none; }
-.loader-inner { --w: min(360px, calc(100vw - 48px)); width: var(--w); }
-.loader-track { position: relative; height: 70px; }
-.loader-car {
+.intro.is-done { opacity: 0; pointer-events: none; }
+.intro-inner { --w: min(520px, calc(100vw - 48px)); width: var(--w); }
+.intro-inner > * { animation: rise-in 1400ms var(--ease-out) backwards; }
+.intro-inner > :nth-child(2) { animation-delay: 300ms; }
+.intro-inner > :nth-child(3) { animation-delay: 600ms; }
+.intro-inner > :nth-child(4) { animation-delay: 900ms; }
+.intro-title { font-size: clamp(40px, 10vw, 68px); font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
+.intro-title em { font-style: normal; color: var(--sodium); }
+.intro-text { margin-top: 18px; max-width: 44ch; color: #b9b5ab; font-size: 16px; line-height: 1.6; text-wrap: pretty; }
+.intro-track { position: relative; height: 70px; margin-top: 30px; overflow: hidden; }
+.intro-car {
   position: absolute; left: 0; bottom: 6px; width: 150px; height: auto;
-  transform: translateX(calc(var(--p) * (var(--w) - 112px)));
-  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateX(calc(var(--w) * 0.5 - 75px));
+  animation: drive-in 2800ms var(--ease-out) 700ms backwards;
 }
-.loader-body { animation: bob 380ms ease-in-out infinite alternate; }
-.loader-wheel { transform-box: fill-box; transform-origin: center; animation: spin 520ms linear infinite; }
-.loader-road {
+.intro.is-done .intro-car { transform: translateX(calc(var(--w) + 40px)); transition: transform 1500ms cubic-bezier(0.45, 0, 0.85, 0.35); }
+.loader-body { animation: bob 700ms ease-in-out infinite alternate; }
+.loader-wheel { transform-box: fill-box; transform-origin: center; animation: spin 900ms linear infinite; }
+.intro-road {
   position: absolute; left: 0; right: 0; bottom: 4px; height: 2px;
   background: repeating-linear-gradient(90deg, var(--line) 0 14px, transparent 14px 24px);
-  animation: road 520ms linear infinite;
+  animation: road 900ms linear infinite;
 }
-.loader-road::before {
-  content: ''; position: absolute; inset: 0; background: var(--sodium);
-  transform: scaleX(var(--p)); transform-origin: left; transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+.intro-foot { display: flex; align-items: center; min-height: 52px; margin-top: 22px; }
+.intro-start {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 2px;
+  background: var(--sodium); color: var(--ink); font-size: 16px; font-weight: 700;
+  animation: rise-in 1200ms var(--ease-out); transition: background 200ms ease-out;
 }
+.intro-start .icon { transition: transform 320ms var(--ease-out); }
+.intro-start:hover { background: #ffc46b; }
+.intro-start:hover .icon { transform: translateX(4px); }
+.intro-start:focus-visible { outline-color: var(--paper); outline-offset: 3px; }
+.intro-wait { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; }
+.intro-wait::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--sodium); animation: pulse 1600ms ease-in-out infinite alternate; }
+@keyframes drive-in { from { transform: translateX(-160px); } }
+@keyframes pulse { from { opacity: 0.25; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes bob { to { transform: translateY(-1px); } }
 @keyframes road { to { background-position: -24px 0; } }
-.loader-step { margin-top: 14px; font-size: 13px; color: var(--muted); }
-.loader-step .num { color: var(--paper); margin-right: 8px; }
 @media (prefers-reduced-motion: reduce) {
-  .loader, .loader-car, .loader-road::before { transition: none; }
-  .loader-body, .loader-wheel, .loader-road { animation: none; }
+  .intro, .intro.is-done .intro-car { transition: none; }
+  .intro-inner > *, .intro-car, .intro-start, .intro-wait::before, .loader-body, .loader-wheel, .intro-road { animation: none; }
 }

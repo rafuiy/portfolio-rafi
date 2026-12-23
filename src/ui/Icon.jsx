@@ -2,6 +2,7 @@
 const PATHS = {
   close: 'M6 6l12 12M18 6L6 18',
   external: 'M8 16L16 8M9 8h7v7',
+  arrow: 'M5 12h13M13 7l5 5-5 5',
 }
 
 export default function Icon({ name }) {

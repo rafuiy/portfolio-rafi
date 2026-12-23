@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { sideSvg } from '../world/carBody.js'
+import content from '../data/content.json'
+import Icon from './Icon.jsx'
 import { getCity } from '../world/City.jsx'
 import { photoLoads } from '../world/textures.js'
 
@@ -51,7 +53,7 @@ function LoaderCar() {
     </g>
   )
   return (
-    <svg className="loader-car" viewBox="0 0 260 80">
+    <svg className="intro-car" viewBox="0 0 260 80">
       <defs>
         <linearGradient id="beam" x1="0" x2="1">
           <stop offset="0" stopColor="#fff1d6" stopOpacity="0.55" />
@@ -70,38 +72,48 @@ function LoaderCar() {
   )
 }
 
-const STEPS = ['Memuat huruf', 'Membangun kota', 'Menyalakan lampu']
+const { name } = content.owner
 
+// Welcome screen that doubles as the loader: the copy plays in while the scene prepares underneath,
+// and the start button only appears once everything is ready, so the wait reads as an opening.
 export default function Loader({ sceneMounted, sceneReady, onDone }) {
   const [fonts, setFonts] = useState(false)
+  const [started, setStarted] = useState(false)
   const [gone, setGone] = useState(false)
 
   useEffect(() => {
     document.fonts.ready.then(() => setFonts(true))
   }, [])
 
-  const done = [fonts, sceneMounted, sceneReady].filter(Boolean).length
-  const finished = done === STEPS.length
+  const ready = fonts && sceneMounted && sceneReady
 
-  useEffect(() => {
-    if (!finished) return
+  const start = () => {
+    if (!ready || started) return
+    setStarted(true)
     onDone()
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-    const id = setTimeout(() => setGone(true), reduced ? 0 : 700)
-    return () => clearTimeout(id)
-  }, [finished, onDone])
+    setTimeout(() => setGone(true), reduced ? 0 : 1700) // after .intro fade-out (350 ms delay + 1300 ms)
+  }
 
   if (gone) return null
   return (
-    <div className={`loader${finished ? ' is-done' : ''}`} role="status" aria-live="polite">
-      <div className="loader-inner" style={{ '--p': done / STEPS.length }}>
-        <div className="loader-track" aria-hidden="true">
+    <div className={`intro${started ? ' is-done' : ''}`}>
+      <div className="intro-inner">
+        <h1 className="intro-title">Halo, saya <em>{name}</em>.</h1>
+        <p className="intro-text">Selamat datang di portofolio saya.</p>
+        <div className="intro-track" aria-hidden="true">
           <LoaderCar />
-          <div className="loader-road" />
+          <div className="intro-road" />
         </div>
-        <p className="loader-step">
-          <span className="num">{done}/{STEPS.length}</span> {finished ? 'Siap. Selamat berkendara' : STEPS[done]}
-        </p>
+        <div className="intro-foot" role="status" aria-live="polite">
+          {ready ? (
+            <button className="intro-start" onClick={start} autoFocus>
+              Mulai berkendara <Icon name="arrow" />
+            </button>
+          ) : (
+            <span className="intro-wait">Menyalakan mesin…</span>
+          )}
+        </div>
       </div>
     </div>
   )
