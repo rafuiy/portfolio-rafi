@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
-import { sideSvg } from '../world/carBody.js'
 import content from '../data/content.json'
-import Icon from './Icon.jsx'
 import { getCity } from '../world/City.jsx'
 import { photoLoads } from '../world/textures.js'
 
@@ -41,80 +39,71 @@ export function SceneReady({ onReady }) {
   return null
 }
 
-// Side view of the scene's car, generated from the same profile as the 3D body, driving along the progress line.
-const SIDE = sideSvg()
-
-function LoaderCar() {
-  const wheel = (cx) => (
-    <g key={cx} className="loader-wheel">
-      <circle cx={cx} cy={SIDE.wheelY} r="17.6" fill="#0b0c0f" />
-      <circle cx={cx} cy={SIDE.wheelY} r="11" fill="#1c1d22" />
-      <path d={`M${cx - 11} ${SIDE.wheelY}h22M${cx} ${SIDE.wheelY - 11}v22`} stroke="#3a3c44" strokeWidth="2" />
-    </g>
-  )
-  return (
-    <svg className="intro-car" viewBox="0 0 260 80">
-      <defs>
-        <linearGradient id="beam" x1="0" x2="1">
-          <stop offset="0" stopColor="#fff1d6" stopOpacity="0.55" />
-          <stop offset="1" stopColor="#fff1d6" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path d="M186 48 L260 36 L260 70 Z" fill="url(#beam)" />
-      <g className="loader-body">
-        <path d={SIDE.body} fill="#c4261e" />
-        <path d={SIDE.glass} fill="#10141b" />
-        <rect x="181" y="47" width="8" height="4" rx="2" fill="#fff3d6" />
-        <rect x="3" y="41" width="6" height="4" rx="2" fill="#ff3b2f" />
-      </g>
-      {SIDE.wheels.map(wheel)}
-    </svg>
-  )
-}
-
 const { name } = content.owner
+const HELLO = 'Halo, saya '
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches
+const PLAY_MS = 4300 // greeting, rings and the typed word; keep in step with the delays in .intro (styles.css)
+const EXIT_MS = 1500 // .intro.is-done fade (250 ms delay + 1200 ms)
 
-// Welcome screen that doubles as the loader: the copy plays in while the scene prepares underneath,
-// and the start button only appears once everything is ready, so the wait reads as an opening.
+// One span per character so CSS can type them in, each one on its own --i delay step.
+const chars = (text, from = 0) => [...text].map((c, i) => (
+  <span key={i} className="type-ch" style={{ '--i': from + i }}><span>{c}</span></span>
+))
+
+// Welcome screen that doubles as the loader: it plays while the scene prepares underneath,
+// then hands over by itself once both the animation and the scene are done.
 export default function Loader({ sceneMounted, sceneReady, onDone }) {
   const [fonts, setFonts] = useState(false)
-  const [started, setStarted] = useState(false)
+  const [played, setPlayed] = useState(false)
   const [gone, setGone] = useState(false)
 
   useEffect(() => {
     document.fonts.ready.then(() => setFonts(true))
   }, [])
 
-  const ready = fonts && sceneMounted && sceneReady
+  // The animation starts with the fonts (no fallback-font flash), so time it from there.
+  useEffect(() => {
+    if (!fonts) return
+    const id = setTimeout(() => setPlayed(true), REDUCED ? 0 : PLAY_MS)
+    return () => clearTimeout(id)
+  }, [fonts])
 
-  const start = () => {
-    if (!ready || started) return
-    setStarted(true)
+  const done = played && sceneMounted && sceneReady
+  useEffect(() => {
+    if (!done) return
     onDone()
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-    setTimeout(() => setGone(true), reduced ? 0 : 1700) // after .intro fade-out (350 ms delay + 1300 ms)
-  }
+    const id = setTimeout(() => setGone(true), REDUCED ? 0 : EXIT_MS)
+    return () => clearTimeout(id)
+  }, [done, onDone])
 
   if (gone) return null
   return (
-    <div className={`intro${started ? ' is-done' : ''}`}>
-      <div className="intro-inner">
-        <h1 className="intro-title">Halo, saya <em>{name}</em>.</h1>
-        <p className="intro-text">Selamat datang di portofolio saya.</p>
-        <div className="intro-track" aria-hidden="true">
-          <LoaderCar />
-          <div className="intro-road" />
+    <div className={`intro${done ? ' is-done' : ''}`}>
+      <div className="intro-glow" aria-hidden="true"><i /><i /><i /></div>
+      {fonts && (
+        <div className="intro-stage">
+          <svg className="intro-rings" viewBox="-500 -300 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            {[[0, -330, 250], [0, 330, 250], [-560, 0, 300], [560, 0, 300]].map(([x, y, r], k) => (
+              <g key={k} className="ring" style={{ '--k': k }}>
+                <circle cx={x} cy={y} r={r} />
+                <circle className="ring-streak" cx={x} cy={y} r={r} pathLength="100" />
+              </g>
+            ))}
+            <circle className="intro-spark" r="6" />
+          </svg>
+          <p className="intro-hello" aria-hidden="true">
+            {chars(HELLO)}
+            <em>{chars(name, HELLO.length)}</em>
+          </p>
+          <h1 className="intro-word">
+            <span className="sr-only">Halo, saya {name}. Portfolio</span>
+            <span aria-hidden="true">{chars('Portfolio')}</span>
+          </h1>
         </div>
-        <div className="intro-foot" role="status" aria-live="polite">
-          {ready ? (
-            <button className="intro-start" onClick={start} autoFocus>
-              Mulai berkendara <Icon name="arrow" />
-            </button>
-          ) : (
-            <span className="intro-wait">Menyalakan mesin…</span>
-          )}
-        </div>
-      </div>
+      )}
+      <p className={`intro-wait${played && !done ? ' is-on' : ''}`} role="status">
+        {played && !done ? 'Menyiapkan kota…' : ''}
+      </p>
     </div>
   )
 }

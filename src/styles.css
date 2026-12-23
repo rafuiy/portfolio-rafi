@@ -164,52 +164,95 @@ html { caret-color: var(--sodium); scrollbar-color: var(--line) transparent; }
 .contact-list a:hover { color: var(--sodium); text-decoration: underline; text-underline-offset: 4px; }
 .contact-list .icon { width: 14px; height: 14px; color: var(--muted); }
 
-/* Intro: a welcome screen that covers loading; the start button appears once the scene is ready */
+/* Intro: a welcome animation that covers loading and hands over to the scene by itself.
+   Timeline (keep PLAY_MS in Loader.jsx in step): greeting types from 300 ms and leaves at 1900 ms,
+   the spark bursts at 1900 ms, rings open from 2100 ms, "Portfolio" types from 2500 ms. */
 .intro {
-  position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 24px;
-  background: var(--ink); transition: opacity 1300ms var(--ease-out) 350ms;
+  position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; overflow: hidden;
+  background: var(--ink); transition: opacity 1200ms ease-out 250ms;
 }
 .intro.is-done { opacity: 0; pointer-events: none; }
-.intro-inner { --w: min(520px, calc(100vw - 48px)); width: var(--w); }
-.intro-inner > * { animation: rise-in 1400ms var(--ease-out) backwards; }
-.intro-inner > :nth-child(2) { animation-delay: 300ms; }
-.intro-inner > :nth-child(3) { animation-delay: 600ms; }
-.intro-inner > :nth-child(4) { animation-delay: 900ms; }
-.intro-title { font-size: clamp(40px, 10vw, 68px); font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
-.intro-title em { font-style: normal; color: var(--sodium); }
-.intro-text { margin-top: 18px; max-width: 44ch; color: #b9b5ab; font-size: 16px; line-height: 1.6; text-wrap: pretty; }
-.intro-track { position: relative; height: 70px; margin-top: 30px; overflow: hidden; }
-.intro-car {
-  position: absolute; left: 0; bottom: 6px; width: 150px; height: auto;
-  transform: translateX(calc(var(--w) * 0.5 - 75px));
-  animation: drive-in 2800ms var(--ease-out) 700ms backwards;
+.intro-glow i {
+  position: absolute; width: 70vmax; aspect-ratio: 1; border-radius: 50%; mix-blend-mode: screen;
+  animation: glow-drift 14s ease-in-out infinite alternate;
 }
-.intro.is-done .intro-car { transform: translateX(calc(var(--w) + 40px)); transition: transform 1500ms cubic-bezier(0.45, 0, 0.85, 0.35); }
-.loader-body { animation: bob 700ms ease-in-out infinite alternate; }
-.loader-wheel { transform-box: fill-box; transform-origin: center; animation: spin 900ms linear infinite; }
-.intro-road {
-  position: absolute; left: 0; right: 0; bottom: 4px; height: 2px;
-  background: repeating-linear-gradient(90deg, var(--line) 0 14px, transparent 14px 24px);
-  animation: road 900ms linear infinite;
+.intro-glow i:nth-child(1) { left: -25vmax; top: -30vmax; background: radial-gradient(closest-side, rgb(255 181 74 / 0.5), transparent); }
+.intro-glow i:nth-child(2) { right: -30vmax; bottom: -35vmax; background: radial-gradient(closest-side, rgb(77 124 255 / 0.55), transparent); animation-duration: 17s; animation-direction: alternate-reverse; }
+.intro-glow i:nth-child(3) { left: 20vw; bottom: -45vmax; width: 60vmax; background: radial-gradient(closest-side, rgb(255 90 78 / 0.4), transparent); animation-duration: 11s; }
+.intro-stage { position: absolute; inset: 0; display: grid; place-items: center; transition: scale 1500ms var(--ease-out); }
+.intro.is-done .intro-stage { scale: 1.18; }
+.intro-stage > * { grid-area: 1 / 1; }
+
+.intro-rings { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ring {
+  transform-box: view-box; transform-origin: 0 0;
+  animation: ring-in 1400ms var(--ease-out) calc(2100ms + var(--k) * 120ms) backwards, ring-turn 90s linear infinite;
 }
-.intro-foot { display: flex; align-items: center; min-height: 52px; margin-top: 22px; }
-.intro-start {
-  display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 2px;
-  background: var(--sodium); color: var(--ink); font-size: 16px; font-weight: 700;
-  animation: rise-in 1200ms var(--ease-out); transition: background 200ms ease-out;
+.ring:nth-child(even) { animation-direction: normal, reverse; }
+.ring circle { fill: none; stroke: rgb(255 181 74 / 0.3); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.ring .ring-streak {
+  stroke: #ffd28a; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 6 94;
+  animation: streak 3.6s linear calc(var(--k) * -0.9s) infinite;
 }
-.intro-start .icon { transition: transform 320ms var(--ease-out); }
-.intro-start:hover { background: #ffc46b; }
-.intro-start:hover .icon { transform: translateX(4px); }
-.intro-start:focus-visible { outline-color: var(--paper); outline-offset: 3px; }
-.intro-wait { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; }
-.intro-wait::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--sodium); animation: pulse 1600ms ease-in-out infinite alternate; }
-@keyframes drive-in { from { transform: translateX(-160px); } }
+.intro-spark {
+  fill: #ffd28a; opacity: 0; transform-box: fill-box; transform-origin: center;
+  animation: spark 900ms var(--ease-out) 1900ms;
+}
+
+.type-ch { position: relative; --d: calc(var(--t0) + var(--i) * var(--step)); }
+.type-ch::after { /* caret: shows only while this character is the newest one */
+  content: ''; position: absolute; left: 100%; top: 0.14em; bottom: 0.1em; width: 0.06em; margin-left: 0.04em;
+  background: var(--sodium); opacity: 0; animation: caret var(--step) linear var(--d);
+}
+.intro-hello {
+  --t0: 300ms; --step: 60ms;
+  font-size: clamp(28px, 6vw, 46px); font-weight: 700; letter-spacing: -0.03em; white-space: pre;
+  animation: hello-out 600ms var(--ease-out) 1900ms forwards;
+}
+.intro-hello em { font-style: normal; color: var(--sodium); }
+.intro-hello .type-ch > span { animation: type-in 1ms var(--d) backwards; }
+.intro-hello em .type-ch:last-child::after { animation: blink 500ms linear var(--d) infinite; }
+
+.intro-word {
+  --t0: 2500ms; --step: 110ms;
+  font-size: clamp(54px, 14vw, 132px); font-weight: 800; letter-spacing: -0.045em; line-height: 1;
+  color: #fff4e2; text-shadow: 0 0 48px rgb(255 181 74 / 0.45);
+}
+.intro-word .type-ch { display: inline-block; }
+.intro-word .type-ch > span { display: inline-block; animation: glyph-in 700ms var(--ease-out) calc(var(--d) + 180ms) backwards; }
+.intro-word .type-ch::before { /* the picture each letter starts as, before it turns into the letter */
+  content: ''; position: absolute; top: 0.2em; bottom: 0.08em; left: 50%; width: 0.58em; margin-left: -0.29em; border-radius: 0.16em; opacity: 0;
+  background: linear-gradient(140deg, #ffd28a, var(--sodium) 45%, #ff6a3d);
+  box-shadow: 0 0 0.4em rgb(255 181 74 / 0.6);
+  animation: tile 620ms var(--ease-out) var(--d);
+}
+.intro-word .type-ch:nth-child(3n + 2)::before { border-radius: 50%; top: 0.24em; bottom: 0.1em; background: radial-gradient(circle at 35% 30%, #a9c1ff, #4d7cff 60%); box-shadow: 0 0 0.4em rgb(77 124 255 / 0.7); }
+.intro-word .type-ch:nth-child(3n)::before { background: none; border: 0.07em solid #ff5a4e; box-shadow: 0 0 0.35em rgb(255 90 78 / 0.7), inset 0 0 0.25em rgb(255 90 78 / 0.5); }
+.intro-word .type-ch:last-child::after { animation: blink 500ms linear calc(var(--d) + 180ms) infinite; }
+
+.intro-wait {
+  position: absolute; bottom: max(32px, env(safe-area-inset-bottom)); left: 0; right: 0;
+  display: flex; justify-content: center; align-items: center; gap: 10px; min-height: 20px;
+  color: var(--muted); font-size: 13px; letter-spacing: 0.04em; opacity: 0; transition: opacity 600ms ease-out;
+}
+.intro-wait.is-on { opacity: 1; }
+.intro-wait.is-on::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--sodium); animation: pulse 1600ms ease-in-out infinite alternate; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@keyframes glow-drift { to { translate: 8vmax 6vmax; scale: 1.12; } }
+@keyframes ring-in { from { opacity: 0; scale: 0.45; } }
+@keyframes ring-turn { to { rotate: 360deg; } }
+@keyframes streak { to { stroke-dashoffset: -100; } }
+@keyframes spark { 0% { opacity: 1; scale: 0; } 30% { opacity: 1; scale: 1.4; } 100% { opacity: 0; scale: 16; } }
+@keyframes type-in { from { opacity: 0; } }
+@keyframes caret { from, to { opacity: 1; } }
+@keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+@keyframes hello-out { to { opacity: 0; scale: 0.9; filter: blur(8px); } }
+@keyframes glyph-in { from { opacity: 0; transform: translateY(0.3em) scale(0.6); filter: blur(10px); } }
+@keyframes tile { 0% { opacity: 1; scale: 0; } 35% { opacity: 1; scale: 1.08; } 100% { opacity: 0; scale: 0.3; translate: 0 -0.3em; } }
 @keyframes pulse { from { opacity: 0.25; } }
-@keyframes spin { to { transform: rotate(360deg); } }
-@keyframes bob { to { transform: translateY(-1px); } }
-@keyframes road { to { background-position: -24px 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .intro, .intro.is-done .intro-car { transition: none; }
-  .intro-inner > *, .intro-car, .intro-start, .intro-wait::before, .loader-body, .loader-wheel, .intro-road { animation: none; }
+  .intro, .intro-stage { transition: none; }
+  .intro *, .intro *::before, .intro *::after { animation: none !important; }
+  .intro-hello { display: none; }
 }
