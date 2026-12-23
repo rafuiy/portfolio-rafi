@@ -30,14 +30,14 @@ function Photo({ src, title }) {
   )
 }
 
-function Frame({ title, label, color, leaving, onClose, head = true, children }) {
+function Frame({ title, heading, color, leaving, onClose, head = true, children }) {
   const ref = useRef()
   useSmoothWheel(ref)
   return (
     <aside ref={ref} className={`popup${head ? '' : ' is-photo'}${leaving ? ' is-leaving' : ''}`} style={{ '--project': color }} aria-live="polite" aria-label={title}>
       {head && (
         <header className="popup-head">
-          <span className="popup-label">{label}</span>
+          {heading}
           <button className="icon-btn" onClick={onClose} aria-label="Tutup detail"><Icon name="close" /></button>
         </header>
       )}
@@ -49,8 +49,7 @@ function Frame({ title, label, color, leaving, onClose, head = true, children })
 function Contact({ project, leaving, onClose }) {
   const rows = CONTACT_FIELDS.filter(([k]) => project.links[k])
   return (
-    <Frame title="Kontak" color="var(--sodium)" leaving={leaving} onClose={onClose}>
-      <h2 className="popup-title">Mari terhubung</h2>
+    <Frame title="Kontak" heading={<h2 className="popup-title">Mari terhubung</h2>} color="var(--sodium)" leaving={leaving} onClose={onClose}>
       <ul className="contact-list">
         {rows.map(([k, name]) => (
           <li key={k}>
