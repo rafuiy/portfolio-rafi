@@ -147,24 +147,3 @@ export function buildCarBody() {
   }
   return g
 }
-
-// Side silhouette as SVG paths (40px per metre, front to the right), for the loading screen car.
-export function sideSvg() {
-  const X = (z) => ((z + 2.4) * 40).toFixed(1)
-  const Y = (y) => (75 - y * 40).toFixed(1)
-  const zs = Array.from({ length: 47 }, (_, k) => -HALF_LEN + (k * 2 * HALF_LEN) / 46)
-  const r = (0.54 * 40).toFixed(1)
-  const yb = bottomY(0)
-  const dz = Math.sqrt(0.54 ** 2 - (yb - WHEEL_R) ** 2)
-  const arch = (zc) => `L${X(zc + dz)} ${Y(yb)} A${r} ${r} 0 0 0 ${X(zc - dz)} ${Y(yb)} `
-  const body =
-    `M${X(-HALF_LEN)} ${Y(bottomY(-HALF_LEN))} ` +
-    zs.map((z) => `L${X(z)} ${Y(topY(z))}`).join(' ') +
-    ` L${X(HALF_LEN)} ${Y(bottomY(HALF_LEN))} ` +
-    arch(WHEEL_Z) + arch(-WHEEL_Z) + 'Z'
-  const wz = zs.filter((z) => z > -0.85 && z < 0.8)
-  const glass =
-    wz.map((z, k) => `${k ? 'L' : 'M'}${X(z)} ${Y(topY(z) - 0.06)}`).join(' ') +
-    ' ' + [...wz].reverse().map((z) => `L${X(z)} ${Y(beltY(z) + 0.05)}`).join(' ') + ' Z'
-  return { body, glass, wheels: [X(-WHEEL_Z), X(WHEEL_Z)], wheelY: Y(WHEEL_R) }
-}
